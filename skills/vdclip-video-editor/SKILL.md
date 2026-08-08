@@ -34,7 +34,8 @@ Translate request into smallest semantic operation set. Read [operations.md](ref
 - Use one batch for dependent edits that must be atomic.
 - Split unrelated large work into clear stages.
 - Reuse `version.etag` as `base_version` when available.
-- Use library tools before adding external media. Never invent a signed URL.
+- Get media through `search_library`, `import_media`, or the upload pair before adding it.
+  Never invent a signed URL. See [media.md](references/media.md).
 
 ### 3. Preview
 
@@ -61,16 +62,39 @@ Validate response:
 
 If status is warning or diff is empty, stop and explain. Do not hide warning behind success language.
 
-### 5. Render
+### 5. Persist
 
-Render only persisted confirmed state. Use `render_clip`, then poll `get_clip` with bounded backoff until terminal status. Stop polling on success, failure, cancellation, or server stop instruction. Return visual artifact or playable URL when available.
+`apply_edits` does **not** always write. When the widget passes its in-session `project`,
+the result comes back unpersisted and the edit is lost unless it is flushed.
 
-### 6. Publish
+Call `save_project({ result_id, project, base_version })` to persist the full project.
+Pass the latest `version.etag` as `base_version`; a stale value fails with `conflict`
+instead of clobbering a concurrent write. Coalesce many edits into one save — this is a
+debounced flush, not a per-edit call.
 
-1. Call `list_social_accounts`.
-2. Ask user to confirm account, caption, and publish time.
-3. Use `publish_clip` with `is_scheduled=false` for immediate publish or with `is_scheduled=true` plus `scheduled_date` for one future clip. Use `schedule_clips_bulk` only for multiple clips.
-4. Return post or schedule ID and current status. Never imply platform success before terminal confirmation.
+Server-side `apply_edits` (no in-session `project`) persists on its own; no save needed.
+
+### 6. Render
+
+Render only persisted confirmed state. Use `render_clip({ result_id, quality?, fps?, method? })`,
+then poll `get_clip` with bounded backoff until terminal status. Stop polling on success,
+failure, cancellation, or server stop instruction.
+
+`get_clip` returns `rendering_status`, `render_status`, `browser_render_ready`, and
+`download_url` (CloudFront-signed, ~1h TTL, null until complete). Deliver the URL when it
+appears, and note the expiry.
+
+- `method: "cloud"` (default choice) renders on the backend and uploads itself.
+- `method: "browser"` encodes with WebCodecs in the widget and needs a three-step upload:
+  `request_render_upload` → PUT the bytes to `upload.url` echoing every `upload.headers`
+  entry → `confirm_render_upload` with the returned `version`. Skipping the confirm leaves
+  the render unpersisted. Only attempt this when `browser_render_ready` is true.
+
+### 7. Publish
+
+Once the render is complete, hand off to the `vdclip-publish` skill for posting,
+scheduling, and calendar management. Never publish without explicit user approval of
+destination, copy, and time.
 
 ## Recovery
 

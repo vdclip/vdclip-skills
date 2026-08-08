@@ -1,10 +1,23 @@
 # VDClip Skills
 
-Official agent skill for the **VDClip MCP connector**. Teaches your coding agent how to
-plan, preview, edit, render, and publish VDClip videos safely — visual previews first,
-explicit confirmation before anything destructive.
+Official agent skills for the **VDClip MCP connector**. They teach your agent how to turn
+a long video into clips, edit them, render, and publish — with cost quoted up front,
+visual previews, and explicit confirmation before anything destructive or public.
+
+Together they cover the connector's full surface: **31 tools and all 29 `apply_edits`
+operations**.
 
 MCP endpoint: `https://mcp.vdclip.com/mcp`
+
+## Skills
+
+| Skill | Use for |
+| --- | --- |
+| `vdclip-create-clips` | Clip or caption a video with AI, credits, project status |
+| `vdclip-video-editor` | Timeline, captions, media, brand kit, render |
+| `vdclip-publish` | Social posting, bulk scheduling, calendar, share links |
+
+Ready-made prompts live in [`prompts/`](prompts/).
 
 ## Install
 
@@ -34,13 +47,22 @@ Authenticate on first tool call — VDClip uses OAuth. Never commit access token
 ## Contents
 
 ```
-skills/vdclip-video-editor/
-├── SKILL.md                    # workflow: resolve → plan → preview → apply → render → publish
-├── references/
-│   ├── operations.md           # apply_edits operation vocabulary and parameters
-│   ├── recovery.md             # conflict, expired token, and retry behavior
-│   └── host-setup.md           # per-host install notes
-└── agents/openai.yaml          # display name, description, default prompt
+skills/
+├── vdclip-create-clips/
+│   ├── SKILL.md                # account → estimate → create → poll → clips
+│   └── references/project-options.md   # every create_project enum
+├── vdclip-video-editor/
+│   ├── SKILL.md                # resolve → plan → preview → apply → save → render
+│   ├── references/
+│   │   ├── operations.md       # all 29 apply_edits operations
+│   │   ├── media.md            # search / import / upload, add_music params
+│   │   ├── recovery.md         # conflict, expired token, retry behavior
+│   │   └── host-setup.md       # per-host install notes
+│   └── agents/openai.yaml
+└── vdclip-publish/
+    ├── SKILL.md                # accounts → confirm → publish/schedule → calendar
+    └── references/scheduling.md        # bulk distribution rules and limits
+prompts/                        # copy-paste prompts per workflow
 ```
 
 ## Requirements
