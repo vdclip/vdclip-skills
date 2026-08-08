@@ -9,13 +9,8 @@ operations**.
 
 MCP endpoint: `https://mcp.vdclip.com/mcp`
 
-## Skills
-
-| Skill | Use for |
-| --- | --- |
-| `vdclip-create-clips` | Clip or caption a video with AI, credits, project status |
-| `vdclip-video-editor` | Timeline, captions, media, brand kit, render |
-| `vdclip-publish` | Social posting, bulk scheduling, calendar, share links |
+One skill, `vdclip`, covering the whole connector. Detail lives in `references/`, which the
+agent loads only when a task needs it.
 
 Ready-made prompts live in [`prompts/`](prompts/).
 
@@ -25,7 +20,7 @@ Ready-made prompts live in [`prompts/`](prompts/).
 
 ```bash
 /plugin marketplace add mateusneresrb/vdclip-skills
-/plugin install vdclip-video-editor@vdclip-skills
+/plugin install vdclip@vdclip-skills
 ```
 
 **Codex**
@@ -37,7 +32,7 @@ marketplace. `.codex-plugin/plugin.json` loads `.mcp.json` and the skill automat
 
 ```bash
 git clone https://github.com/mateusneresrb/vdclip-skills
-ln -s "$PWD/vdclip-skills/skills/vdclip-video-editor" ~/.agents/skills/vdclip-video-editor
+ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip
 ```
 
 Then add the MCP server from `.mcp.json` to your host config.
@@ -47,23 +42,27 @@ Authenticate on first tool call — VDClip uses OAuth. Never commit access token
 ## Contents
 
 ```
-skills/
-├── vdclip-create-clips/
-│   ├── SKILL.md                # account → estimate → create → poll → clips
-│   └── references/project-options.md   # every create_project enum
-├── vdclip-video-editor/
-│   ├── SKILL.md                # resolve → plan → preview → apply → save → render
-│   ├── references/
-│   │   ├── operations.md       # all 29 apply_edits operations
-│   │   ├── media.md            # search / import / upload, add_music params
-│   │   ├── recovery.md         # conflict, expired token, retry behavior
-│   │   └── host-setup.md       # per-host install notes
-│   └── agents/openai.yaml
-└── vdclip-publish/
-    ├── SKILL.md                # accounts → confirm → publish/schedule → calendar
-    └── references/scheduling.md        # bulk distribution rules and limits
+skills/vdclip/
+├── SKILL.md                    # rules + router; everything else loads on demand
+├── agents/openai.yaml          # display name, description, default prompt
+└── references/
+    ├── create-clips.md         # account → estimate → create → poll → clips
+    ├── project-options.md      # every create_project enum
+    ├── editing.md              # resolve → preview → apply → save → render
+    ├── operations.md           # all 29 apply_edits operations
+    ├── media.md                # search / import / upload, add_music params
+    ├── publishing.md           # accounts → confirm → publish/schedule → calendar
+    ├── scheduling.md           # bulk distribution rules and limits
+    ├── recovery.md             # conflict, expired token, retry behavior
+    └── host-setup.md           # per-host install notes
 prompts/                        # copy-paste prompts per workflow
 ```
+
+## Upload as a zip
+
+`dist/vdclip.zip` (built by `./build.sh`) is the uploadable bundle: a single `vdclip/`
+folder with `SKILL.md` at its root, as the [Agent Skills
+spec](https://agentskills.io/specification) requires.
 
 ## Requirements
 

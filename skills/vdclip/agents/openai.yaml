@@ -1,0 +1,4 @@
+interface:
+  display_name: 'VDClip'
+  short_description: 'Clip, edit, render, and publish short-form video — costs quoted and changes previewed first.'
+  default_prompt: 'Use $vdclip to turn this video into short clips. Quote the credit cost before starting, preview edits before applying, and never publish without my approval.'

@@ -1,8 +1,3 @@
----
-name: vdclip-create-clips
-description: Turn a long video URL into AI-generated short clips or captioned videos with VDClip. Use for "clip this video", "make shorts from this YouTube link", "add captions to this video", "find the best moments", checking credits or plan before a job, tracking processing status, and browsing or ranking the resulting clips.
----
-
 # VDClip: create clips with AI
 
 Turn a source video URL into clips (or a captioned cut) through the VDClip AI pipeline.
@@ -35,7 +30,7 @@ Call `get_capabilities` when plan limits or scopes are unclear.
 ### 3. Collect the options
 
 Before creating, ask the user for anything you do not already know. See
-[project-options.md](references/project-options.md) for the full enums.
+[project-options.md](project-options.md) for the full enums.
 
 - `category` — improves cut selection. Ask if unknown.
 - `clip_durations` — desired length buckets (clipping only).
@@ -78,8 +73,8 @@ retryable as-is:
 
 ## Next steps
 
-- To change a clip (captions, music, format, timeline), use the `vdclip-video-editor` skill.
-- To render an MP4 or post it, use `vdclip-video-editor` and `vdclip-publish`.
+- To change a clip (captions, music, format, timeline), use [editing.md](editing.md).
+- To render an MP4 or post it, use [editing.md](editing.md) and [publishing.md](publishing.md).
 - To share a read-only link: `get_project_share({ project_id })` to check current state, then
   `set_project_share({ project_id, visibility })` with `public` or `private`.
 

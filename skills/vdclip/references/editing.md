@@ -1,8 +1,3 @@
----
-name: vdclip-video-editor
-description: Plan, preview, edit, render, and publish videos through VDClip MCP. Use for video editing requests, timeline changes, captions, media, formats, rendering, or social publishing when a clear visual result and safe confirmation flow are required.
----
-
 # VDClip Video Editor
 
 Use semantic MCP operations to turn user intent into visible, reversible video edits. Keep original media intact. Persist only validated project data.
@@ -29,13 +24,13 @@ Use semantic MCP operations to turn user intent into visible, reversible video e
 
 ### 2. Plan operations
 
-Translate request into smallest semantic operation set. Read [operations.md](references/operations.md) when choosing parameters or composing multiple edits.
+Translate request into smallest semantic operation set. Read [operations.md](operations.md) when choosing parameters or composing multiple edits.
 
 - Use one batch for dependent edits that must be atomic.
 - Split unrelated large work into clear stages.
 - Reuse `version.etag` as `base_version` when available.
 - Get media through `search_library`, `import_media`, or the upload pair before adding it.
-  Never invent a signed URL. See [media.md](references/media.md).
+  Never invent a signed URL. See [media.md](media.md).
 
 ### 3. Preview
 
@@ -92,13 +87,13 @@ appears, and note the expiry.
 
 ### 7. Publish
 
-Once the render is complete, hand off to the `vdclip-publish` skill for posting,
+Once the render is complete, hand off to [publishing.md](publishing.md) for posting,
 scheduling, and calendar management. Never publish without explicit user approval of
 destination, copy, and time.
 
 ## Recovery
 
-Read [recovery.md](references/recovery.md) for exact retry behavior.
+Read [recovery.md](recovery.md) for exact retry behavior.
 
 - Conflict: reopen project, restate changed context, create fresh preview, request approval again if destructive.
 - Invalid or expired confirmation: create fresh preview. Never reconstruct token.

@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "vdclip-video-editor",
+      "name": "vdclip",
       "source": "./",
       "description": "Visual AI video editing with safe previews, rendering, and publishing.",
       "version": "0.1.0",

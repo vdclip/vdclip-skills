@@ -1,8 +1,3 @@
----
-name: vdclip-publish
-description: Publish or schedule VDClip clips to connected social accounts, and manage the posting calendar. Use for "post this to TikTok/Instagram/YouTube", "schedule these clips", "spread these over the week", "what's scheduled", "move that post", "cancel that post", or sharing a project by public link.
----
-
 # VDClip: publish & schedule
 
 Publish a rendered clip to connected social accounts, or distribute many clips over time.
@@ -47,7 +42,7 @@ publish_clip({ clip_id, title, description?, accounts, is_scheduled?, scheduled_
 
 ### 3b. Schedule many clips
 
-Use this only for multiple clips — see [scheduling.md](references/scheduling.md) for the
+Use this only for multiple clips — see [scheduling.md](scheduling.md) for the
 distribution rules and limits.
 
 ```
@@ -82,7 +77,7 @@ For a read-only link instead of a social post:
 | --- | --- |
 | Plan forbids scheduling | Stop; explain the plan gate. Do not retry |
 | Daily/monthly quota hit | Show `day_used`/`day_limit`; offer a later date |
-| Clip not rendered | Render it first (`vdclip-video-editor`), then publish |
+| Clip not rendered | Render it first ([editing.md](editing.md)), then publish |
 | Account disconnected | Ask the user to reconnect; do not substitute another account |
 | Timeout / unknown result | `list_calendar` to check, then decide. Never blind-retry |
 

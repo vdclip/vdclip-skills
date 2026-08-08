@@ -17,9 +17,7 @@ description and loads the right one.
 
 **Explicit** — name the skill to force it:
 
-- `$vdclip-create-clips` — AI pipeline, credits, project status
-- `$vdclip-video-editor` — timeline, captions, media, render
-- `$vdclip-publish` — social posting, scheduling, calendar
+- `$vdclip` — the whole connector: create, edit, render, publish
 
 ## Writing your own
 
