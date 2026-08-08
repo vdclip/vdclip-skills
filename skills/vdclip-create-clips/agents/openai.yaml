@@ -1,0 +1,4 @@
+interface:
+  display_name: 'VDClip Create Clips'
+  short_description: 'Turn a long video into AI-generated shorts, with the credit cost quoted first.'
+  default_prompt: 'Use $vdclip-create-clips to clip this video into shorts. Check my credits and tell me the cost before starting anything paid.'

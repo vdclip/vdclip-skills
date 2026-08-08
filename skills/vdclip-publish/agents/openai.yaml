@@ -1,0 +1,4 @@
+interface:
+  display_name: 'VDClip Publish'
+  short_description: 'Publish or schedule VDClip clips to social accounts and manage the calendar.'
+  default_prompt: 'Use $vdclip-publish to schedule my rendered clips. Show me the accounts, the resolved times, and wait for my approval before anything goes out.'
