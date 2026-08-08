@@ -1,0 +1,17 @@
+{
+  "name": "vdclip-skills",
+  "description": "Official VDClip agent skills for visual video editing, rendering, and publishing.",
+  "owner": {
+    "name": "VDClip",
+    "email": "contact@vdclip.com"
+  },
+  "plugins": [
+    {
+      "name": "vdclip-video-editor",
+      "source": "./",
+      "description": "Visual AI video editing with safe previews, rendering, and publishing.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

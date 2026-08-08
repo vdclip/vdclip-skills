@@ -1,0 +1,14 @@
+{
+  "name": "vdclip-video-editor",
+  "version": "0.1.0",
+  "description": "Plan, preview, edit, render, and publish VDClip videos through a safe visual MCP workflow.",
+  "author": {
+    "name": "VDClip",
+    "email": "contact@vdclip.com",
+    "url": "https://vdclip.com"
+  },
+  "homepage": "https://vdclip.com",
+  "repository": "https://github.com/mateusneresrb/vdclip-skills",
+  "license": "MIT",
+  "keywords": ["video", "editing", "mcp", "rendering", "publishing"]
+}

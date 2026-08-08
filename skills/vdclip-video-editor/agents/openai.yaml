@@ -1,0 +1,4 @@
+interface:
+  display_name: 'VDClip Video Editor'
+  short_description: 'Plan, preview, edit, render, and publish VDClip videos safely.'
+  default_prompt: 'Use $vdclip-video-editor to edit my VDClip video, show a visual preview, render the confirmed version, and publish only when I approve.'

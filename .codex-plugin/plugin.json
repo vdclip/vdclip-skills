@@ -1,0 +1,33 @@
+{
+  "name": "vdclip-video-editor",
+  "version": "0.1.0",
+  "description": "Plan, preview, edit, render, and publish VDClip videos through a safe visual MCP workflow.",
+  "author": {
+    "name": "VDClip",
+    "email": "contact@vdclip.com",
+    "url": "https://vdclip.com"
+  },
+  "homepage": "https://vdclip.com",
+  "repository": "https://github.com/mateusneresrb/vdclip-skills",
+  "license": "MIT",
+  "keywords": ["video", "editing", "mcp", "rendering", "publishing"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "VDClip Video Editor",
+    "shortDescription": "Visual AI video editing with safe previews",
+    "longDescription": "Edit VDClip projects with semantic operations, visual previews, explicit destructive confirmation, cloud rendering, and approved publishing.",
+    "developerName": "VDClip",
+    "category": "Productivity",
+    "capabilities": ["Preview", "Edit", "Render", "Publish"],
+    "websiteURL": "https://vdclip.com",
+    "privacyPolicyURL": "https://vdclip.com/privacy",
+    "termsOfServiceURL": "https://vdclip.com/terms",
+    "defaultPrompt": [
+      "Edit my video and show a preview before applying.",
+      "Turn this clip into a polished vertical short.",
+      "Render my confirmed edit and show its status."
+    ],
+    "brandColor": "#FF6B00"
+  }
+}
