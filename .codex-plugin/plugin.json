@@ -1,7 +1,7 @@
 {
   "name": "vdclip",
-  "version": "0.1.0",
-  "description": "Plan, preview, edit, render, and publish VDClip videos through a safe visual MCP workflow.",
+  "version": "0.2.0",
+  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, rendering, and approved publishing.",
   "author": {
     "name": "VDClip",
     "email": "contact@vdclip.com",
@@ -10,23 +10,23 @@
   "homepage": "https://vdclip.com",
   "repository": "https://github.com/mateusneresrb/vdclip-skills",
   "license": "MIT",
-  "keywords": ["video", "editing", "mcp", "rendering", "publishing"],
+  "keywords": ["video", "clips", "captions", "mcp", "rendering", "publishing"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "VDClip Video Editor",
-    "shortDescription": "Visual AI video editing with safe previews",
-    "longDescription": "Edit VDClip projects with semantic operations, visual previews, explicit destructive confirmation, cloud rendering, and approved publishing.",
+    "displayName": "VDClip",
+    "shortDescription": "AI clips from long video, rendered and published",
+    "longDescription": "Turn a video URL into ranked short clips or a captioned cut with VDClip's AI pipeline, read a clip's transcript, render an MP4, and publish or schedule to TikTok, Instagram, YouTube and Facebook. Credit costs are quoted before anything is spent and nothing is posted without approval.",
     "developerName": "VDClip",
     "category": "Productivity",
-    "capabilities": ["Preview", "Edit", "Render", "Publish"],
+    "capabilities": ["Clip", "Caption", "Render", "Publish"],
     "websiteURL": "https://vdclip.com",
     "privacyPolicyURL": "https://vdclip.com/privacy",
     "termsOfServiceURL": "https://vdclip.com/terms",
     "defaultPrompt": [
-      "Edit my video and show a preview before applying.",
-      "Turn this clip into a polished vertical short.",
-      "Render my confirmed edit and show its status."
+      "Clip this video into vertical shorts — quote the cost first.",
+      "Show me my top clips by score and render the best one.",
+      "Schedule my rendered clips across the week and confirm before posting."
     ],
     "brandColor": "#FF6B00"
   }

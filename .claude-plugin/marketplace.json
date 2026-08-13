@@ -1,6 +1,6 @@
 {
   "name": "vdclip-skills",
-  "description": "Official VDClip agent skills for visual video editing, rendering, and publishing.",
+  "description": "Official VDClip agent skill for AI clipping, captions, rendering, and publishing.",
   "owner": {
     "name": "VDClip",
     "email": "contact@vdclip.com"
@@ -9,8 +9,8 @@
     {
       "name": "vdclip",
       "source": "./",
-      "description": "Visual AI video editing with safe previews, rendering, and publishing.",
-      "version": "0.1.0",
+      "description": "Turn long video into ranked short clips, render them, and publish with approval.",
+      "version": "0.2.0",
       "category": "productivity"
     }
   ]

@@ -9,7 +9,7 @@ Every action here is **user-visible on external platforms** — confirm before a
 - Account fields are copied verbatim from `list_social_accounts`. Never construct or guess
   `account_id`, `connection_id`, `platform`, `user_name`, or `user_handle`.
 - Only render-complete clips can be published. Check `rendering_status` from `list_clips`
-  or `get_clip` first.
+  or `get_clip` first — see [rendering.md](rendering.md).
 - `cancel_post` is destructive and irreversible — a cancelled post cannot be un-cancelled,
   only re-scheduled from scratch. Confirm the exact posts before calling.
 - Never retry a publish after a timeout or uncertain result. Read `list_calendar` first to
@@ -21,9 +21,11 @@ Every action here is **user-visible on external platforms** — confirm before a
 ### 1. List destinations
 
 `list_social_accounts` returns each connected account with `account_id`, `platform`,
-`connection_id`, `user_name`, `user_handle`, and whether it is active.
+`connection_id`, `user_name`, `user_handle` and `needs_reauth`.
 
-Pass those objects through unchanged into `accounts`.
+Pass those objects through unchanged into `accounts`. `needs_reauth: true` means the token
+expired — that account cannot publish until the user reconnects it, so exclude it and say
+so rather than letting the call fail.
 
 ### 2. Confirm with the user
 
@@ -49,15 +51,16 @@ distribution rules and limits.
 schedule_clips_bulk({ clip_ids, accounts, frequency, start_datetime, timezone?, clip_overrides? })
 ```
 
-Returns `total_created`, `total_requested`, `post_ids`, `schedule_preview`, and skipped
-clips (e.g. not rendered). **Report skipped clips** — do not present a partial schedule as
-complete.
+Returns `total_created`, `total_requested`, `post_ids`, `schedule_preview` and
+`skipped_clips` (each with a `reason`, e.g. `not_rendered`). **Report skipped clips** — do
+not present a partial schedule as complete.
 
 ### 4. Manage the calendar
 
-- `list_calendar({ start_date?, end_date?, cursor? })` — scheduled/published posts in
-  `YYYY-MM-DD` range, plus plan quota counters (`day_used`/`day_limit`,
-  `month_used`/`month_limit`). Check quota before promising a schedule.
+- `list_calendar({ start_date?, end_date?, cursor?, limit? })` — scheduled/published posts in
+  a `YYYY-MM-DD` range, plus the plan's posting quota under `stats`: `day_used`/`day_limit`
+  and `month_used`/`month_limit`. Remaining is `limit - used`; check it before promising a
+  schedule.
 - `reschedule_post({ post_id, title?, description?, ... })` — partial PATCH; omitted fields
   keep their current value. `post_id` comes from `list_calendar`.
 - `cancel_post({ post_ids })` — 1–100 ids. Destructive; confirm first. Pass a
@@ -77,7 +80,7 @@ For a read-only link instead of a social post:
 | --- | --- |
 | Plan forbids scheduling | Stop; explain the plan gate. Do not retry |
 | Daily/monthly quota hit | Show `day_used`/`day_limit`; offer a later date |
-| Clip not rendered | Render it first ([editing.md](editing.md)), then publish |
+| Clip not rendered | Render it first ([rendering.md](rendering.md)), then publish |
 | Account disconnected | Ask the user to reconnect; do not substitute another account |
 | Timeout / unknown result | `list_calendar` to check, then decide. Never blind-retry |
 

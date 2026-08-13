@@ -6,7 +6,7 @@ and paste it into your agent.
 | File | Covers |
 | --- | --- |
 | [create-clips.md](create-clips.md) | Turning a video URL into clips or captions |
-| [edit-clip.md](edit-clip.md) | Captions, music, format, timeline edits |
+| [edit-clip.md](edit-clip.md) | Reading a clip, its transcript, and opening the editor |
 | [render-and-publish.md](render-and-publish.md) | Rendering, posting, scheduling |
 | [troubleshooting.md](troubleshooting.md) | Recovering when something fails |
 
@@ -17,13 +17,13 @@ description and loads the right one.
 
 **Explicit** — name the skill to force it:
 
-- `$vdclip` — the whole connector: create, edit, render, publish
+- `$vdclip` — the whole connector: create, inspect, render, publish
 
 ## Writing your own
 
 The prompts that work best here state the **goal and the constraints**, then let the agent
-pick the tools. Prompts that dictate a tool sequence tend to fight the skill's own
-safety flow — the preview-before-destructive step exists for a reason.
+pick the tools. Prompts that dictate a tool sequence tend to fight the skill's own safety
+flow — the quote-before-spending and confirm-before-publishing steps exist for a reason.
 
 Worth including when relevant: your budget in credits, the spoken language of the video,
 the target platform, and whether you want to approve before anything is published.

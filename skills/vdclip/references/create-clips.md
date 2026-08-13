@@ -7,9 +7,9 @@ This job **consumes credits** and runs async — quote the cost, get approval, t
 
 - Estimate cost and confirm with the user before `create_project`. Never start a paid job unasked.
 - Ask for the missing inputs instead of guessing: content category and desired clip length change the output materially.
-- `language` is required and must match the spoken audio, not the user's chat language.
+- `language` is required for `clipping`/`captions` and must match the spoken audio, not the user's chat language.
 - Never invent a `project_id`, `clip_id`, or `preset_id`. They come from tool results.
-- Poll `get_project` with bounded backoff. Stop on a terminal status; never loop indefinitely.
+- Poll `get_project_status` with bounded backoff. Stop on a terminal status; never loop indefinitely.
 - Report `credits_consumed` and `credits_remaining` after creation.
 
 ## Workflow
@@ -24,6 +24,7 @@ Call `get_capabilities` when plan limits or scopes are unclear.
 `estimate_cost({ type, video_url })` — or pass `duration_seconds` if you already know it.
 
 - `type: "clipping"` costs **1 credit per minute**; `type: "captions"` costs **2 per minute**.
+- `type: "editor"` is billed at render time, not at creation — see [rendering.md](rendering.md).
 - Returns `cost`, `balance`, `affordable`.
 - If `affordable` is false, stop and tell the user how short they are. Do not call `create_project`.
 
@@ -44,9 +45,14 @@ create_project({ type, video_url, language, category?, aspect_ratio?, clip_durat
 
 Returns `project_id`, `credits_consumed`, `credits_remaining`, `plan_tier`.
 
+`type: "editor"` is a different branch: no AI, no credits, sources must be the user's own
+`uploads.vdclip.com` URLs (or none at all for a blank canvas), and `language` is refused.
+It opens the editor widget directly instead of starting a pipeline.
+
 ### 5. Poll until done
 
-`get_project({ project_id })` returns `status`, `step`, and `error_code` on failure.
+`get_project_status({ project_id })` returns `status`, `step` (pipeline stage index),
+`title`, `duration`, `ai_type`, and `error_code` on failure.
 
 Stop on `completed` or `failed`. On failure, map the code before retrying — most are not
 retryable as-is:
@@ -60,11 +66,14 @@ retryable as-is:
 | `PROJECT_PROCESSING_ERROR` | Pipeline failure; retry once, then escalate |
 | `VIDEO_DURATION_TOO_SHORT` / `VIDEO_DURATION_TOO_LONG` | Source outside allowed length |
 
+`get_project_status` is the AI-job poller. `get_project` is a different tool — it opens an
+editable clip in the editor widget. Do not use it to poll.
+
 ### 6. Review the clips
 
 `list_clips({ project_id, cursor?, limit? })` returns per clip: `clip_id`, `title`,
 `description`, `duration`, `score` (0–100 virality — **sort descending to pick the best**),
-`liked`/`disliked`, `status`, `rendering_status`, `highlight_tags`.
+`liked`/`disliked`, `status`, `rendering_status`, `thumbnail`, `highlight_tags`.
 
 - `list_projects({ cursor?, limit? })` finds earlier work. Rows carry `status`
   (`pending`/`processing`/`completed`/`failed`/`limited`/`expired`) and `expiration_date`.
@@ -73,8 +82,9 @@ retryable as-is:
 
 ## Next steps
 
-- To change a clip (captions, music, format, timeline), use [editing.md](editing.md).
-- To render an MP4 or post it, use [editing.md](editing.md) and [publishing.md](publishing.md).
+- To read what a clip says and when: [transcript.md](transcript.md).
+- To change a clip: [editing.md](editing.md).
+- To export an MP4: [rendering.md](rendering.md). To post it: [publishing.md](publishing.md).
 - To share a read-only link: `get_project_share({ project_id })` to check current state, then
   `set_project_share({ project_id, visibility })` with `public` or `private`.
 

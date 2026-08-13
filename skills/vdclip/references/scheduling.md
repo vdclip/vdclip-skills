@@ -33,8 +33,9 @@ The backend also enforces the plan's daily and monthly post limits. Check them w
 | `total_requested` | clip × account posts requested |
 | `total_created` | posts actually created |
 | `post_ids` | internal scheduled-post ids — needed for `reschedule_post` / `cancel_post` |
-| `schedule_preview` | the resolved times |
-| skipped clips | clips dropped, with a reason (e.g. not rendered) |
+| `schedule_preview` | resolved times: `clip_id`, `clip_title`, `scheduled_at`, `platform`, `account_name` |
+| `skipped_clips` | clips dropped, each with a `reason` (e.g. `not_rendered`, `daily_limit_exceeded`) |
+| `warnings` | non-fatal notices; surface them |
 
 When `total_created` is lower than `total_requested`, say so and name the skipped clips
 and why. A partial schedule reported as complete is a failure.

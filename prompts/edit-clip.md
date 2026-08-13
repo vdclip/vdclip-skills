@@ -1,70 +1,47 @@
-# Editing a clip
+# Inspecting a clip
 
-## Open and inspect
+Chat-driven editing is currently paused on the connector: the agent can read a clip and
+open it in the visual editor, but changes are made in the editor itself. These prompts are
+written for that.
 
-```
-Open clip <clip_id> in the editor and tell me what's on the timeline —
-overlays, captions, music, aspect ratio.
-```
-
-## Restyle captions
+## Open it in the editor
 
 ```
-Open clip <clip_id> and restyle the captions.
-Show me the available presets first, then apply the one I pick.
-Preview before applying.
+Open clip <clip_id> in the VDClip editor and tell me what's on the timeline —
+length, aspect ratio, and what overlays are there.
 ```
 
-## Fix caption text
+## Read it without opening the editor
 
 ```
-In clip <clip_id>, the captions say "<wrong text>" — it should be "<right text>".
-Fix just that, preview it, then save.
+Give me a summary of clip <clip_id> — duration, format, and how many overlays of
+each kind. Don't open the editor.
 ```
 
-## Add background music
+## What does it say, and when
 
 ```
-Add background music to clip <clip_id>.
-
-Here's the track: <public audio URL>
-Keep it quiet under the dialogue, with a short fade in and out.
-Preview before applying.
+Read me the transcript of clip <clip_id> with timestamps.
 ```
 
-## Make it vertical
+## Find a moment by content
 
 ```
-Change clip <clip_id> to 9:16 vertical.
-Show me the preview before you apply it, and tell me if any overlay ends up
-cropped out of frame.
+In clip <clip_id>, where does it talk about <topic>? Give me the start and end time.
 ```
 
-## Remove something (destructive)
+## Check the hook
 
 ```
-In clip <clip_id>, remove the <describe overlay> overlay.
-
-Preview it first and show me exactly what will be removed. I'll confirm before
-you apply.
+Show me the first few seconds of text in clip <clip_id> and its virality score.
+Is the hook in the first 3 seconds?
 ```
 
-## Apply the brand kit
+## I want to change something
 
 ```
-Apply my brand kit to clip <clip_id> — colors, fonts, logo.
-Check my plan allows it first, then preview.
-```
-
-## Batch several edits atomically
-
-```
-On clip <clip_id>, do all of this in one atomic change:
-- apply the <preset> caption preset
-- set it to 9:16
-- add my brand colors
-
-Preview the whole batch first, then apply and save.
+I want to restyle the captions on clip <clip_id>.
+Tell me what's there now, and give me the editor link so I can do it.
 ```
 
 ## Render it
@@ -73,4 +50,11 @@ Preview the whole batch first, then apply and save.
 Render clip <clip_id> at the highest quality my plan allows.
 Poll for status and give me the download link when it's ready — tell me how long
 the link stays valid.
+```
+
+## Render an editor project (costs credits)
+
+```
+I want to export project <project_id>. It's an editor project, so quote the render
+cost first and wait for my go-ahead.
 ```

@@ -1,106 +1,65 @@
-# VDClip Video Editor
+# VDClip: inspect a clip and hand off to the editor
 
-Use semantic MCP operations to turn user intent into visible, reversible video edits. Keep original media intact. Persist only validated project data.
+You can read a clip's project and open it in the visual editor. You **cannot** change it
+through the connector: chat-driven editing is paused.
 
-## Non-negotiable rules
+## What is available
 
-- Use seconds at every MCP boundary. Never send `frame`, `frames`, `fps`, `durationInFrames`, or similar frame fields.
-- Treat `EDITOR_FPS=30` as fixed internal behavior. Do not ask to change it.
-- Get overlay IDs from `open_project` or `get_project_summary`. Never guess result, overlay, media, template, account, or post IDs.
-- Send at most 20 operations per request. Preserve user intent and operation order.
-- Preview destructive operations before applying. Destructive operations include `remove_overlay` and `remove_time_range`.
-- Never reuse confirmation tokens. Never retry destructive writes after conflict, timeout, or uncertain completion.
-- Publish or schedule only after explicit user approval of destination, copy, and time.
-- Report warnings and no-op results. Do not claim a visible change when diff is empty.
+| Tool | Does |
+| --- | --- |
+| `get_project({ result_id })` | Opens the clip's project in the editor widget **and** returns its summary |
+| `get_project_summary({ result_id })` | Returns the same summary without opening the widget |
+| `get_transcript({ result_id, cursor? })` | Timed text of the project — see [transcript.md](transcript.md) |
+
+## What is paused
+
+`apply_edits`, `save_project` and `compose_scenes` are **not advertised in `tools/list`**.
+If a model calls one from memory, the connector answers:
+
+```
+feature_paused — Chat-based editing is temporarily paused.
+Open the full editor to keep editing: https://editor.vdclip.com/edit/<result_id>
+```
+
+Do not describe caption restyling, music, brand kits, cropping, trimming or timeline
+changes as something you will do. Read the project, tell the user what is there, and hand
+them the editor link.
+
+## The summary
+
+Both `get_project` and `get_project_summary` return a compact projection:
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Project title |
+| `durationSeconds` | Total length |
+| `aspectRatio`, `width`, `height` | Canvas format and pixel size |
+| `fps` | Always `30` — the engine is pinned to it |
+| `backgroundColor` | Canvas background |
+| `version` | Version tag of the loaded project |
+| `overlays[]` | Up to 40 items: `id`, `type`, `row`, `startSeconds`, `endSeconds`, `label`, `flags` |
+| `truncated` | How many overlays were dropped from the list, when there are more than 40 |
+
+All timing is in **seconds**. `EDITOR_FPS = 30` is fixed internal behaviour — never send
+frame counts, and never offer to change the frame rate.
+
+Overlay `label` is a short excerpt (24 characters) of the text content or the media
+filename. It identifies an overlay for the user in conversation; it is not a full read of
+the content. Use `get_transcript` when the user asks what is actually said.
 
 ## Workflow
 
-### 1. Resolve context
-
-1. Use `get_capabilities` when tool availability, plan limits, or scopes are unknown.
-2. Find project with `list_clips` or create one with `create_editor_project`.
-3. Call `open_project` for visual editor plus compact summary. Use `get_project_summary` when visual UI is not needed.
-4. Match user references to summary overlay IDs. If two overlays plausibly match, ask user to choose.
-
-### 2. Plan operations
-
-Translate request into smallest semantic operation set. Read [operations.md](operations.md) when choosing parameters or composing multiple edits.
-
-- Use one batch for dependent edits that must be atomic.
-- Split unrelated large work into clear stages.
-- Reuse `version.etag` as `base_version` when available.
-- Get media through `search_library`, `import_media`, or the upload pair before adding it.
-  Never invent a signed URL. See [media.md](media.md).
-
-### 3. Preview
-
-Call `preview_edits` before multi-step, ambiguous, or destructive changes. Show user:
-
-- concise summary;
-- added, removed, modified, and top-level diff;
-- warnings;
-- visual editor returned by MCP UI.
-
-For destructive changes, wait for explicit approval. Keep returned `confirmation_token`, exact operations, result ID, and base version together. Any change invalidates token.
-
-### 4. Apply
-
-Call `apply_edits` with exact previewed request. Include `confirmation_token` for destructive operations.
-
-Validate response:
-
-- `status` is `success` or `warning`;
-- `diff` matches intended result;
-- warnings are explained;
-- returned `version.etag` becomes next `base_version`;
-- visual editor shows updated project.
-
-If status is warning or diff is empty, stop and explain. Do not hide warning behind success language.
-
-### 5. Persist
-
-`apply_edits` does **not** always write. When the widget passes its in-session `project`,
-the result comes back unpersisted and the edit is lost unless it is flushed.
-
-Call `save_project({ result_id, project, base_version })` to persist the full project.
-Pass the latest `version.etag` as `base_version`; a stale value fails with `conflict`
-instead of clobbering a concurrent write. Coalesce many edits into one save — this is a
-debounced flush, not a per-edit call.
-
-Server-side `apply_edits` (no in-session `project`) persists on its own; no save needed.
-
-### 6. Render
-
-Render only persisted confirmed state. Use `render_clip({ result_id, quality?, fps?, method? })`,
-then poll `get_clip` with bounded backoff until terminal status. Stop polling on success,
-failure, cancellation, or server stop instruction.
-
-`get_clip` returns `rendering_status`, `render_status`, `browser_render_ready`, and
-`download_url` (CloudFront-signed, ~1h TTL, null until complete). Deliver the URL when it
-appears, and note the expiry.
-
-- `method: "cloud"` (default choice) renders on the backend and uploads itself.
-- `method: "browser"` encodes with WebCodecs in the widget and needs a three-step upload:
-  `request_render_upload` → PUT the bytes to `upload.url` echoing every `upload.headers`
-  entry → `confirm_render_upload` with the returned `version`. Skipping the confirm leaves
-  the render unpersisted. Only attempt this when `browser_render_ready` is true.
-
-### 7. Publish
-
-Once the render is complete, hand off to [publishing.md](publishing.md) for posting,
-scheduling, and calendar management. Never publish without explicit user approval of
-destination, copy, and time.
-
-## Recovery
-
-Read [recovery.md](recovery.md) for exact retry behavior.
-
-- Conflict: reopen project, restate changed context, create fresh preview, request approval again if destructive.
-- Invalid or expired confirmation: create fresh preview. Never reconstruct token.
-- Validation error: fix rejected field only. Do not weaken schema.
-- Authentication or scope error: stop and ask user to reconnect or grant required scope.
-- Unknown completion after write: read current project or job status before any retry.
+1. `list_clips` (or `list_projects` → `list_clips`) to resolve the `result_id`.
+2. `get_project` to open the editor widget and read the summary — or
+   `get_project_summary` when the user only wants to know what is in there.
+3. Describe what is on the timeline: duration, format, how many overlays and of what kind.
+4. If the user wants a change, say plainly that edits happen in the editor and give them
+   `https://editor.vdclip.com/edit/<result_id>`.
+5. When they are done editing, come back for [rendering.md](rendering.md) and
+   [publishing.md](publishing.md).
 
 ## Response style
 
-Lead with outcome. Name project and visible change. Include warning or blocker next. Offer no more than three concrete next actions.
+Lead with what the clip is: length, format, and the notable overlays. Do not read out all
+40 overlay ids. If the user asked for an edit, name the editor link in the same breath as
+the limitation — never leave them without a next step.

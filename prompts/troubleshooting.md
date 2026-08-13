@@ -17,16 +17,15 @@ tell me if I can afford it and, if not, how far short I am.
 ## An edit didn't stick
 
 ```
-I edited clip <clip_id> but the change seems gone. Re-open the project and tell me what
-the current saved state actually is, and whether my edit was ever persisted.
+I edited clip <clip_id> in the editor but the change seems gone. Read the project's
+current saved state and tell me what's actually there now.
 ```
 
-## Version conflict
+## The agent says it can't edit
 
 ```
-I got a conflict error editing clip <clip_id>. Re-open it, show me what changed under me,
-and rebuild my edit on top of the current version. Ask before re-applying anything
-destructive.
+I asked to change the captions on clip <clip_id> and got told editing is paused.
+Tell me what the connector can still do with this clip, and give me the editor link.
 ```
 
 ## Render stuck or failed
