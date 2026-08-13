@@ -1,0 +1,29 @@
+name: Release
+
+# dist/ is gitignored, so a clone has no bundle. Tagging is what makes the uploadable zip
+# downloadable for hosts that take a zip instead of a plugin marketplace.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Attach the skill bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zip tooling
+        run: sudo apt-get update && sudo apt-get install -y zip unzip
+
+      - name: Validate
+        run: ./scripts/validate.sh
+
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/vdclip.zip
+          generate_release_notes: true

@@ -2,33 +2,21 @@
 
 Production MCP endpoint: `https://mcp.vdclip.com/mcp`
 
-Authentication is OAuth, handled by the host on the first tool call. Never store access
-tokens in repository files — use the host's credential store.
+Authentication is OAuth, handled by the host on the first tool call. There is no API key.
+Never write an access token into a repository file — use the host's credential store.
 
-## Claude Code
+## Installing
 
-```bash
-/plugin marketplace add mateusneresrb/vdclip-skills
-/plugin install vdclip@vdclip-skills
-```
+| Host | How |
+| --- | --- |
+| Claude Code | `/plugin marketplace add mateusneresrb/vdclip-skills`, then `/plugin install vdclip@vdclip-skills` |
+| Codex CLI / app | `codex plugin marketplace add mateusneresrb/vdclip-skills`, then `codex plugin add vdclip@vdclip-skills`. Skills load on a new session, not the current one. |
+| Claude.ai / Cowork | Upload `vdclip.zip` from the repo's Releases under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector |
+| `npx skills` hosts | `npx skills add mateusneresrb/vdclip-skills` |
+| `.agents/skills` discovery | `ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip` |
 
-The plugin ships `.claude-plugin/plugin.json`, `.mcp.json` and the skill. Authenticate when
-the MCP server requests OAuth.
-
-## Codex
-
-Install the plugin from the VDClip marketplace, or copy this directory into a configured
-plugin marketplace. `.codex-plugin/plugin.json` loads `.mcp.json` and the skill
-automatically.
-
-## Any other agent (`.agents/skills` discovery)
-
-```bash
-git clone https://github.com/mateusneresrb/vdclip-skills
-ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip
-```
-
-Then add the MCP server from `.mcp.json` to the host config:
+The Claude Code and Codex plugins ship `.mcp.json`, so the server is configured for you.
+Every other path needs it added by hand:
 
 ```json
 {
@@ -37,3 +25,9 @@ Then add the MCP server from `.mcp.json` to the host config:
   }
 }
 ```
+
+## When a tool is missing
+
+The connector advertises only the tools the session's OAuth scopes grant. A tool absent
+from `tools/list` is a scope or a pause, not a bug — ask the user to reconnect and grant the
+scope, and check [recovery.md](recovery.md) before assuming the feature is gone.
