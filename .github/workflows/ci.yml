@@ -1,9 +1,8 @@
 name: CI
 
-on:
-  push:
-    branches: [master]
-  pull_request:
+# No branch filter on purpose: this repo's default branch is `master` locally but GitHub
+# creates repos on `main`, and a mismatched filter fails by silently never running.
+on: [push, pull_request]
 
 jobs:
   validate:

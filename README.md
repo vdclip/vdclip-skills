@@ -41,7 +41,7 @@ themselves. If yours can't, install it by hand:
 | --- | --- |
 | **Claude Code** | `/plugin marketplace add mateusneresrb/vdclip-skills` then `/plugin install vdclip@vdclip-skills` |
 | **Codex CLI / app** | `codex plugin marketplace add mateusneresrb/vdclip-skills` then `codex plugin add vdclip@vdclip-skills`. Start a new session afterwards. |
-| **Claude.ai / Cowork** | Grab `vdclip.zip` from [Releases](https://github.com/mateusneresrb/vdclip-skills/releases) (or run `./build.sh`) and upload it under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector. |
+| **Claude.ai / Cowork** | Run `./build.sh` and upload the resulting `dist/vdclip.zip` under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector. Tagged releases carry the same zip as an asset. |
 | **`npx skills` hosts** | `npx skills add mateusneresrb/vdclip-skills` |
 | **Anything with `.agents/skills`** | `git clone` this repo, then `ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip` |
 
