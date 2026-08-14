@@ -39,6 +39,28 @@ while IFS= read -r source_file; do
     | grep -vE '^(https?:|mailto:)')
 done < <(find . -name '*.md' -not -path './dist/*' -not -path './.git/*')
 
+# --- github metadata ---------------------------------------------------------
+# A malformed issue-form or workflow file is not rejected, it is ignored: blank issues come
+# back, or CI just never runs. Skipped rather than failed where PyYAML is absent, since this
+# has to stay runnable on a contributor's laptop.
+if python3 -c 'import yaml' 2>/dev/null; then
+  python3 - <<'PY' || fail "a .github yml file does not parse"
+import glob, sys, yaml
+bad = []
+for path in glob.glob(".github/**/*.yml", recursive=True):
+    try:
+        if not yaml.safe_load(open(path)):
+            bad.append(path)
+    except yaml.YAMLError as err:
+        bad.append(f"{path}: {err}")
+for entry in bad:
+    print(entry, file=sys.stderr)
+sys.exit(1 if bad else 0)
+PY
+else
+  echo "note: PyYAML missing, skipping .github yml parse" >&2
+fi
+
 # --- bundle layout -----------------------------------------------------------
 # The spec requires one top-level folder with SKILL.md at its root. Uploads fail silently
 # on a nested or flattened zip, so assert the layout rather than trusting build.sh.
