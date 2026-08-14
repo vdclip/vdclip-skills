@@ -1,0 +1,55 @@
+name: The skill is wrong
+description: The skill told the agent something the connector does not do.
+labels: ["accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the one that matters most. The skill is a description of the connector, and a
+        description that has drifted is worse than no description: the agent acts on it
+        confidently and wastes a turn, a credit, or a post.
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the skill says
+      description: Quote the line, and name the file — `SKILL.md` or a file under `references/`.
+      placeholder: |
+        references/rendering.md says re-rendering a clipping result is free.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reality
+    attributes:
+      label: What actually happened
+      description: The tool you called, the arguments, and what came back. Paste the error `code` if there was one.
+      placeholder: |
+        render_clip on a clipping result returned insufficient_credits.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: From `.claude-plugin/plugin.json`, or the release you installed.
+      placeholder: "0.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Host
+      placeholder: "Claude Code 2.x / Codex CLI 0.146.0 / Claude.ai"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Before you post
+      options:
+        - label: I removed access tokens, signed `download_url`s and anything else private from the pasted output.
+          required: true

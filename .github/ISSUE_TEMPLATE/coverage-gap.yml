@@ -1,0 +1,41 @@
+name: The skill does not cover this
+description: A workflow the connector supports, but the skill leaves the agent guessing.
+labels: ["coverage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the tools exist but the guidance does not, so the agent improvises.
+        If you want a capability the *connector* lacks, that is a product request — write to
+        contact@vdclip.com instead.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you asked your agent to do
+      placeholder: |
+        Schedule my rendered clips across a week, one per platform, spread by engagement window.
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What it did instead
+      description: Where the agent guessed, stalled, or picked the wrong tool.
+    validations:
+      required: true
+
+  - type: input
+    id: tools
+    attributes:
+      label: Tools involved
+      description: Which connector tools this touches, if you know.
+      placeholder: "schedule_clips_bulk, list_calendar"
+
+  - type: markdown
+    attributes:
+      value: |
+        Guidance goes in `references/`, not `SKILL.md`. Everything in `SKILL.md` is loaded on
+        every activation; `references/` is loaded only when a task reaches for it. A gap that
+        needs three paragraphs belongs in a reference file with one router line pointing at it.

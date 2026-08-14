@@ -118,7 +118,11 @@ The banner is generated, not hand-drawn — see [assets/README.md](assets/README
 Pull requests welcome. Keep `SKILL.md` short and route detail into `references/`: everything
 in `SKILL.md` is loaded into the model's context on every activation, and everything in
 `references/` is loaded only when a task reaches for it. Run `./scripts/validate.sh` before
-opening a PR. Maintainers are listed in [CODEOWNERS](CODEOWNERS).
+opening a PR.
+
+The bar for a change that touches behaviour is that you verified it against the connector,
+not that it reads well — see [AGENTS.md](AGENTS.md) for the conventions and the connector
+facts that tend to drift.
 
 ## License
 

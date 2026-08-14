@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: VDClip support — account, credits, billing, a job that failed
+    url: https://vdclip.com
+    about: Anything about your account or a job that ran wrong belongs with support (contact@vdclip.com), not here. This repo only holds the text that instructs the agent.
+  - name: The visual editor
+    url: https://editor.vdclip.com
+    about: Chat-driven editing is paused, so edits happen in the editor. Problems with the editor itself are not skill bugs.

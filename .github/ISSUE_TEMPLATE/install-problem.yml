@@ -1,0 +1,57 @@
+name: It will not install
+description: The skill or the MCP server does not load on your host.
+labels: ["install"]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - Claude Code
+        - Codex CLI
+        - Codex app
+        - Claude.ai
+        - Claude Cowork
+        - npx skills
+        - Other (.agents/skills discovery)
+    validations:
+      required: true
+
+  - type: input
+    id: host-version
+    attributes:
+      label: Host version
+      placeholder: "codex-cli 0.146.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: commands
+    attributes:
+      label: What you ran and what it printed
+      description: The exact commands, and the output verbatim.
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where it stops
+      options:
+        - The host does not find the marketplace
+        - The marketplace resolves but the plugin does not install
+        - The plugin installs but the skill never activates
+        - The skill activates but the MCP tools are missing
+        - OAuth does not complete
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        **If the tools are missing:** the connector only advertises tools your OAuth scopes
+        grant, and `apply_edits`, `save_project` and `compose_scenes` are paused on purpose.
+        A tool absent from `tools/list` is usually a scope or the pause, not an install fault.
+
+        **On Codex:** skills load into a *new* session. Restart before concluding it failed.

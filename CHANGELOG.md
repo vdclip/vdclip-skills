@@ -17,7 +17,18 @@ get something wrong.
   marketplace file `codex plugin marketplace add` had nothing to read.
 - `scripts/validate.sh` and a CI workflow: frontmatter check, relative-link resolution, and
   a `build.sh` smoke test that asserts `vdclip/SKILL.md` sits at the zip root.
+- A release workflow that attaches `vdclip.zip` to a tag, since `dist/` is gitignored and a
+  clone otherwise has no bundle to upload.
 - `assets/banner.jpg` and a matching social preview.
+- Issue forms and a pull-request template, both built around the one question that matters
+  here: was the claim verified against the connector.
+- `AGENTS.md`, mapping the repo and pinning the connector facts that drift.
+
+### Removed
+
+- `CODEOWNERS`. With a single maintainer, no org teams and no branch protection, it only
+  auto-assigned a reviewer that watching the repo already covers. It earns its place again
+  the day review is actually enforced.
 
 ## [0.2.0] — 2026-08-13
 

@@ -1,7 +1,0 @@
-# Every change here is reviewed by VDClip. The skill speaks for the product: wrong copy
-# sends an agent to spend a user's credits on the wrong thing.
-*                       @mateusneresrb
-
-# The skill body and its references are the contract with the connector. They must not
-# drift from what mcp.vdclip.com actually advertises.
-/skills/vdclip/         @mateusneresrb

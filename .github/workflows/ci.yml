@@ -11,14 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install zip tooling
-        run: sudo apt-get update && sudo apt-get install -y zip unzip
-
+      # zip and unzip ship with the runner image; build.sh and validate.sh need nothing else.
       - name: Validate
         run: ./scripts/validate.sh
-
-      - name: Upload bundle
-        uses: actions/upload-artifact@v4
-        with:
-          name: vdclip-skill
-          path: dist/vdclip.zip
