@@ -8,7 +8,7 @@
     "url": "https://vdclip.com"
   },
   "homepage": "https://vdclip.com",
-  "repository": "https://github.com/mateusneresrb/vdclip-skills",
+  "repository": "https://github.com/vdclip/vdclip-skills",
   "license": "MIT",
   "keywords": ["video", "clips", "captions", "mcp", "rendering", "publishing"]
 }

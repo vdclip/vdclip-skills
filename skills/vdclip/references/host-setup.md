@@ -9,10 +9,10 @@ Never write an access token into a repository file — use the host's credential
 
 | Host | How |
 | --- | --- |
-| Claude Code | `/plugin marketplace add mateusneresrb/vdclip-skills`, then `/plugin install vdclip@vdclip-skills` |
-| Codex CLI / app | `codex plugin marketplace add mateusneresrb/vdclip-skills`, then `codex plugin add vdclip@vdclip-skills`. Skills load on a new session, not the current one. |
+| Claude Code | `/plugin marketplace add vdclip/vdclip-skills`, then `/plugin install vdclip@vdclip-skills` |
+| Codex CLI / app | `codex plugin marketplace add vdclip/vdclip-skills`, then `codex plugin add vdclip@vdclip-skills`. Skills load on a new session, not the current one. |
 | Claude.ai / Cowork | Build the zip with `./build.sh` and upload `dist/vdclip.zip` under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector |
-| `npx skills` hosts | `npx skills add mateusneresrb/vdclip-skills` |
+| `npx skills` hosts | `npx skills add vdclip/vdclip-skills` |
 | `.agents/skills` discovery | `ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip` |
 
 The Claude Code and Codex plugins ship `.mcp.json`, so the server is configured for you.

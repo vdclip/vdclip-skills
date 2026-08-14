@@ -31,7 +31,7 @@ MCP endpoint: `https://mcp.vdclip.com/mcp`
 The fastest path is to let your agent do it. Point it at this repository:
 
 ```
-Install the VDClip skill from https://github.com/mateusneresrb/vdclip-skills
+Install the VDClip skill from https://github.com/vdclip/vdclip-skills
 ```
 
 Most agents can read the manifests here and wire up both the skill and the MCP server
@@ -39,10 +39,10 @@ themselves. If yours can't, install it by hand:
 
 | Host | How |
 | --- | --- |
-| **Claude Code** | `/plugin marketplace add mateusneresrb/vdclip-skills` then `/plugin install vdclip@vdclip-skills` |
-| **Codex CLI / app** | `codex plugin marketplace add mateusneresrb/vdclip-skills` then `codex plugin add vdclip@vdclip-skills`. Start a new session afterwards. |
+| **Claude Code** | `/plugin marketplace add vdclip/vdclip-skills` then `/plugin install vdclip@vdclip-skills` |
+| **Codex CLI / app** | `codex plugin marketplace add vdclip/vdclip-skills` then `codex plugin add vdclip@vdclip-skills`. Start a new session afterwards. |
 | **Claude.ai / Cowork** | Run `./build.sh` and upload the resulting `dist/vdclip.zip` under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector. Tagged releases carry the same zip as an asset. |
-| **`npx skills` hosts** | `npx skills add mateusneresrb/vdclip-skills` |
+| **`npx skills` hosts** | `npx skills add vdclip/vdclip-skills` |
 | **Anything with `.agents/skills`** | `git clone` this repo, then `ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip` |
 
 Hosts that install the skill on its own still need the MCP server. Add the entry from
@@ -100,7 +100,7 @@ The skill is deliberately safety-first, because every job runs against a real ac
 ## Develop
 
 ```bash
-git clone https://github.com/mateusneresrb/vdclip-skills
+git clone https://github.com/vdclip/vdclip-skills
 cd vdclip-skills
 ./build.sh          # → dist/vdclip.zip
 ./scripts/validate.sh
