@@ -22,13 +22,8 @@ publish_post({ media_ids?, title, description?, connection_ids, scheduled_date?,
 - `options`: per network, for example `{"tiktok": {"privacy": "feed"}}`. TikTok and YouTube
   need `privacy`. Use only the values in `post_options`, and ask the user when they matter.
 
-Some apps also list `publish_clip`, the previous name of the same tool. Use it only if
-`publish_post` is not in your tool list. If neither is there, the permission to publish is
-probably missing ([connection.md](connection.md)).
-
-Send only the inputs your tool shows. If it has no `confirmation_token`, the app kept an older
-copy of it, and **it posts as soon as it is called, with no preview**. Show the accounts, the
-text and the time yourself, and call it only after the user approves.
+If `publish_post` is not in your tool list, the permission to publish is probably missing
+([connection.md](connection.md)).
 
 ## 3. Show it, then confirm
 
