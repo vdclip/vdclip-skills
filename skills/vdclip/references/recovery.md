@@ -1,57 +1,33 @@
-# Safe recovery contract
+# When a call fails
 
-Every connector error carries a stable `code` you can branch on, plus a human `message`.
-Some also carry `retryable`, `retry_after`, `required_scope` or `feature`.
+A failed call returns `errors`, each with a `code` and a `description` that says what to do. Some
+also have `retryable`, `retry_after`, `required_scope` or `param`. A wrong argument or an unknown
+tool can come back as a protocol error with no `code`: read the text, and check your tool list.
 
-## Error codes
+| `code` | What it means | What to do |
+| --- | --- | --- |
+| `unauthorized` | Not signed in, or the session ended | Ask the user to reconnect VDClip |
+| `forbidden` | A permission is missing, or VDClip refused it | Follow the message. Name `required_scope` if there is one |
+| `not_found` | The id does not exist or is not the user's | Read it again from a list. Never guess an id |
+| `insufficient_credits` | Not enough credits | Say how many are missing and stop |
+| `plan_gated` | The user's plan does not include it | Say it is not available on their plan and stop |
+| `quota_exceeded` | A limit was reached | Say which limit and offer a later time |
+| `invalid_input` | A value was refused | Fix the field in `param` |
+| `invalid_confirmation` | The token expired, was used, or the request changed | If you had already sent that token, it may have worked: check as in the table below. Otherwise ask for a new preview and show it |
+| `cost_changed` | The price changed after the preview | Show the new price and ask again |
+| `conflict` | Something changed meanwhile | Read the current state, then decide with the user |
+| `rate_limited` | Too many calls | Wait `retry_after`, then try once |
+| `upstream_error`, `upstream_unavailable`, `upstream_timeout` | VDClip or a network did not answer | Retry a read once. For a write, see below |
 
-| `code` | Root cause | Safe next step | Stop condition |
-| --- | --- | --- | --- |
-| `unauthorized` | Not authenticated, or the token expired | Ask the user to reconnect the connector | Reconnect fails |
-| `forbidden` | Missing OAuth scope or not the owner | Name `required_scope`; ask to grant it or pick an owned resource | Access remains absent |
-| `not_found` | Id does not exist, or belongs to someone else | Re-read from `list_projects` / `list_clips`; never guess an id | Resource is genuinely gone |
-| `insufficient_credits` | Balance below the job cost | Report the shortfall and stop | Always — do not retry |
-| `plan_gated` | Feature not in the user's tier | Name the feature and the tier that unlocks it | Always — do not work around it |
-| `quota_exceeded` | Daily/monthly posting limit hit | Show used/limit from `list_calendar`; offer a later date | Always — do not retry now |
-| `invalid_input` | A field failed validation | Fix the named field (`param`) and call again | Correct value cannot be determined |
-| `conflict` | State changed under you | Re-read current state, then decide with the user | Intent no longer maps cleanly |
-| `rate_limited` | Request budget exhausted | Wait `retry_after`, then retry once | Wait exceeds the user's goal |
-| `upstream_error` | Backend or platform failed | Read status before retrying any write | Completion stays unknown |
-| `upstream_unavailable` | Backend temporarily down | Retry once after a pause | Still down on retry |
-| `upstream_timeout` | Backend did not answer in time | **Read state first**, then decide | Completion stays unknown |
-| `conflict_retry_exhausted` | Repeated conflicts on the same write | Stop and report; do not loop | Always |
-| `feature_paused` | Chat-driven editing is off | Give the editor link from the message | Always — it is not retryable |
+## A write with no clear answer
 
-## Write uncertainty
+It may have worked. Read before deciding:
 
-After a timeout or transport loss, **never assume the write failed**. Read first:
-
-| Uncertain write | Read this before deciding |
+| Call | Read first |
 | --- | --- |
-| `create_project` | `list_projects`, then `get_project_status` |
-| `render_clip` | `get_clip` — check `render_status` |
-| `publish_clip` / `schedule_clips_bulk` | `list_calendar` for the target window |
-| `reschedule_post` / `cancel_post` | `list_calendar` for that `post_id` |
+| `create_project` | `list_projects` |
+| `render_clip` | `get_clip` |
+| `import_file`, `import_chat_file`, `import_local_file`, `upload_file` | `list_projects` |
+| `publish_post`, `schedule_clips_bulk`, `reschedule_post`, `cancel_post` | `list_calendar` |
 
-Retry only when the read proves the operation did not complete. A blind retry double-posts
-or double-charges.
-
-## Paused editing
-
-`apply_edits`, `save_project` and `compose_scenes` are not advertised in `tools/list`. If
-one is called from memory, the answer is `feature_paused` with a link:
-
-```
-Chat-based editing is temporarily paused.
-Open the full editor to keep editing: https://editor.vdclip.com/edit/<result_id>
-```
-
-Do not retry, do not look for another tool that does the same thing, and do not promise the
-edit for later. Hand over the link. See [editing.md](editing.md).
-
-## Empty or no-op results
-
-A tool that succeeds without changing anything is not a failure — but reporting it as a
-change is. `get_transcript` on a project with no captions says so explicitly rather than
-returning an empty list. `schedule_clips_bulk` returns `skipped_clips` when a clip was not
-rendered. Surface both.
+Repeat it only when the read shows it did not happen.

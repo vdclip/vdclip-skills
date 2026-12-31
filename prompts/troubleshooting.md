@@ -17,23 +17,22 @@ tell me if I can afford it and, if not, how far short I am.
 ## An edit didn't stick
 
 ```
-I edited clip <clip_id> in the editor but the change seems gone. Read the project's
-current saved state and tell me what's actually there now.
+I edited clip <clip_id> in the editor but the change seems gone. Tell me what the saved
+clip has now, and give me the editor link.
 ```
 
 ## The agent says it can't edit
 
 ```
-I asked to change the captions on clip <clip_id> and got told editing is paused.
-Tell me what the connector can still do with this clip, and give me the editor link.
+I asked to change the captions on clip <clip_id> and you said it can't be done in the chat.
+Tell me what you can do with this clip here, and give me the editor link.
 ```
 
-## Render stuck or failed
+## Export stuck or failed
 
 ```
-Render <render_id> on clip <clip_id> doesn't seem to finish. Check the current render
-status and tell me whether it's still running, failed, or done. Don't start a second
-render until we know.
+The export of clip <clip_id> doesn't seem to finish. Check its current status and tell me
+whether it's still running, failed, or done. Don't start a second export until we know.
 ```
 
 ## Download link expired
@@ -53,8 +52,15 @@ Check the calendar first and tell me whether the post actually went out.
 ## Feature blocked by plan
 
 ```
-I tried to <describe action> and got blocked. Check my plan capabilities and tell me
-exactly which tier unlocks it.
+I tried to <describe action> and got blocked. Tell me whether my plan doesn't include it, I
+reached a limit, or a permission is missing.
+```
+
+## A tool is missing
+
+```
+You say you can't publish to my accounts. Check which permissions I gave VDClip and tell me
+what to turn on when I reconnect.
 ```
 
 ## Wrong caption language

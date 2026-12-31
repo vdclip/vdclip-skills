@@ -1,90 +1,67 @@
-# VDClip: publish & schedule
+# Post now or at a set time
 
-Publish a rendered clip to connected social accounts, or distribute many clips over time.
-Every action here is **user-visible on external platforms** — confirm before acting.
+Posts are public. Nothing goes out until the user approves the preview.
 
-## Non-negotiable rules
+## 1. List the accounts
 
-- Publish or schedule only after explicit user approval of destination, copy, and time.
-- Account fields are copied verbatim from `list_social_accounts`. Never construct or guess
-  `account_id`, `connection_id`, `platform`, `user_name`, or `user_handle`.
-- Only render-complete clips can be published. Check `rendering_status` from `list_clips`
-  or `get_clip` first — see [rendering.md](rendering.md).
-- `cancel_post` is destructive and irreversible — a cancelled post cannot be un-cancelled,
-  only re-scheduled from scratch. Confirm the exact posts before calling.
-- Never retry a publish after a timeout or uncertain result. Read `list_calendar` first to
-  see whether it landed; a blind retry double-posts.
-- Never imply platform success before a terminal status comes back.
+`list_social_accounts({ for_posting: true })` returns each account with `connection_id`,
+`platform` and `needs_reauth`, and `post_options`, what each connected network accepts. An
+account with `needs_reauth: true` cannot post until the user reconnects it in VDClip.
 
-## Workflow
-
-### 1. List destinations
-
-`list_social_accounts` returns each connected account with `account_id`, `platform`,
-`connection_id`, `user_name`, `user_handle` and `needs_reauth`.
-
-Pass those objects through unchanged into `accounts`. `needs_reauth: true` means the token
-expired — that account cannot publish until the user reconnects it, so exclude it and say
-so rather than letting the call fail.
-
-### 2. Confirm with the user
-
-Show destination(s), the title, the description, and the time. Get an explicit yes.
-
-### 3a. Publish or schedule one clip
+## 2. Get the preview
 
 ```
-publish_clip({ clip_id, title, description?, accounts, is_scheduled?, scheduled_date? })
+publish_post({ media_ids?, title, description?, connection_ids, scheduled_date?, options? })
 ```
 
-- `accounts`: 1–20 entries from `list_social_accounts`.
-- `title`: 1–500 chars. `description`: up to 5000.
-- Immediate: omit `is_scheduled` or set it `false`.
-- Scheduled: `is_scheduled: true` **and** `scheduled_date` (ISO 8601).
+- `media_ids`: one clip or image, from `list_clips` or an import. A clip made in VDClip
+  must be exported first ([rendering.md](rendering.md)).
+- `description` is the caption. TikTok videos, Instagram, LinkedIn and Threads show only it.
+  `title` appears on YouTube, Facebook videos and TikTok photos.
+- `scheduled_date`: ISO 8601 with the user's offset, at :00 or :30. Omit to post now.
+- `options`: per network, for example `{"tiktok": {"privacy": "feed"}}`. TikTok and YouTube
+  need `privacy`. Use only the values in `post_options`, and ask the user when they matter.
 
-### 3b. Schedule many clips
+Some apps also list `publish_clip`, the previous name of the same tool. Use it only if
+`publish_post` is not in your tool list. If neither is there, the permission to publish is
+probably missing ([connection.md](connection.md)).
 
-Use this only for multiple clips — see [scheduling.md](scheduling.md) for the
-distribution rules and limits.
+Send only the inputs your tool shows. If it has no `confirmation_token`, the app kept an older
+copy of it, and **it posts as soon as it is called, with no preview**. Show the accounts, the
+text and the time yourself, and call it only after the user approves.
 
-```
-schedule_clips_bulk({ clip_ids, accounts, frequency, start_datetime, timezone?, clip_overrides? })
-```
+## 3. Show it, then confirm
 
-Returns `total_created`, `total_requested`, `post_ids`, `schedule_preview` and
-`skipped_clips` (each with a `reason`, e.g. `not_rendered`). **Report skipped clips** — do
-not present a partial schedule as complete.
+Show the accounts, the text, the time and every item in `preview.notices`. After the user
+approves, repeat the same call with `confirmation_token`. If anything changes, ask for a new
+preview.
 
-### 4. Manage the calendar
+It returns `post_ids`. A network can still refuse a post after that: check `list_calendar`
+before saying it is live.
 
-- `list_calendar({ start_date?, end_date?, cursor?, limit? })` — scheduled/published posts in
-  a `YYYY-MM-DD` range, plus the plan's posting quota under `stats`: `day_used`/`day_limit`
-  and `month_used`/`month_limit`. Remaining is `limit - used`; check it before promising a
-  schedule.
-- `reschedule_post({ post_id, title?, description?, ... })` — partial PATCH; omitted fields
-  keep their current value. `post_id` comes from `list_calendar`.
-- `cancel_post({ post_ids })` — 1–100 ids. Destructive; confirm first. Pass a
-  single-element array to cancel one.
+## What each network takes
 
-## Public link sharing
+| | TikTok | Instagram | YouTube | Facebook | LinkedIn | Threads |
+| --- | --- | --- | --- | --- | --- | --- |
+| Video | yes | yes | yes | yes | yes | yes |
+| Photo | yes | yes | no | yes | yes | yes |
+| Story | no | yes | no | yes | no | no |
+| Text only | no | no | no | yes | yes | yes |
 
-For a read-only link instead of a social post:
+- **Photo:** the Instagram feed takes shapes from 4:5 to 1.91:1. A story takes any.
+- **Story:** `options` with `privacy: "story"` in the network, for example
+  `{"instagram": {"privacy": "story"}}`. It shows no title or caption and disappears
+  after 24 hours. A video from 3 seconds to 10 minutes works; over 60 seconds it becomes
+  several stories in order.
+- **Text only:** omit `media_ids` and send a `description`.
 
-- `get_project_share({ project_id })` — current `external_id` and visibility.
-- `set_project_share({ project_id, visibility })` — `public` exposes the finished clips,
-  `private` restricts them. Defaults to `public` when omitted.
+## Manage posts
 
-## Failure handling
+- `list_calendar({ start_date?, end_date? })`: scheduled and published posts. Dates are in UTC
+  and `end_date` is exclusive, so compare `scheduled_date` in the user's time. `stats` has the
+  posts used and the limits for the day and the month.
+- `reschedule_post({ post_id, title?, description?, scheduled_date?, options? })`: send only
+  what changes. It applies at once, with no preview, so confirm the change first.
+- `cancel_post({ post_ids })`: cannot be undone. Confirm the exact posts first.
 
-| Situation | Action |
-| --- | --- |
-| Plan forbids scheduling | Stop; explain the plan gate. Do not retry |
-| Daily/monthly quota hit | Show `day_used`/`day_limit`; offer a later date |
-| Clip not rendered | Render it first ([rendering.md](rendering.md)), then publish |
-| Account disconnected | Ask the user to reconnect; do not substitute another account |
-| Timeout / unknown result | `list_calendar` to check, then decide. Never blind-retry |
-
-## Response style
-
-Lead with what was posted or scheduled, where, and when. Give post or schedule ids. Name
-skipped clips and quota limits explicitly. Offer at most three next actions.
+For many clips at once, see [scheduling.md](scheduling.md).

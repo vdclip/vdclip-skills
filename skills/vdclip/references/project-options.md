@@ -1,82 +1,56 @@
-# create_project options
+# create_project options for clipping, captions and editor
 
-Full parameter reference for `create_project`. `type` is always required; the rest depends
-on which branch you are on.
+For `ai_image`, `ai_video` and `ai_audio`, see [create-media.md](create-media.md).
 
-## type (required)
-
-| Value | Effect | Cost |
+| `type` | Effect | When it is charged |
 | --- | --- | --- |
-| `clipping` | Generates multiple short clips from the source with AI | 1 credit / minute |
-| `captions` | Adds captions to the video with AI | 2 credits / minute |
-| `editor` | Creates an editable project with no AI, from the user's own uploads or blank | free at creation; billed at render |
+| `clipping` | Several short clips from the best moments | When created |
+| `captions` | Captions on the whole video | When created |
+| `editor` | An editable project, with no AI | When exported |
 
-The two AI branches require `video_url` + `language`. The editor branch refuses `language`
-and accepts `video_urls`, `video_titles` and `title` instead.
+## Source
 
-## video_url
+- `video_url`: any public video URL for `clipping` and `captions`, where it is required. For
+  `editor`, a `video_url` from an import.
+- `video_urls` and `video_titles` (`editor` only): one to five imported videos and their
+  titles, in the same order.
+- `title` (`editor` only): up to 500 characters. Clips take the title from the source video.
+- `range_start` and `range_end` (`clipping` and `captions`): process only this part of the
+  video, in seconds.
 
-Public source URL (YouTube and similar). Max 2000 characters.
+## language (required for clipping and captions)
 
-- `clipping` / `captions`: **required**, any public URL.
-- `editor`: the user's own `uploads.vdclip.com` URL, or omit for a blank project.
-
-## video_urls (editor only)
-
-One to five own `uploads.vdclip.com` URLs. Each becomes an independent editable result in
-the same project. Takes precedence over `video_url`.
-
-## video_titles (editor only)
-
-Display title per upload, aligned by index with `video_urls`. Max 5 entries.
-
-## title (editor only)
-
-Project title, 1–500 characters. Defaults to a generic name when omitted.
-
-## language (clipping / captions — required)
-
-Transcription and caption language — must match the **spoken audio**, not the chat language.
-Passing it with `type: "editor"` is rejected, not ignored.
+The language spoken in the video. Not accepted for `editor`.
 
 `en` `pt` `es` `fr` `de` `it` `nl` `ru` `ar` `hi` `ja` `ko` `id` `pl` `uk` `sv` `no` `da`
 `fi` `cs` `ro` `ca`
 
-There is no tool to re-transcribe an existing project into another language. If the user
-picked wrong, create a new project.
+## category
 
-## category (optional, ask the user)
+Ask the user if you do not know it. Omitted means `other`.
 
-Helps the AI choose better cuts. Omitting it means `other`.
+`comedy` `podcast` `motivational_speech` `how_to` `music` `tech` `fitness_health` `tutorial`
+`gaming` `interview` `product_review` `fashion_beauty` `commentary` `challenge` `listicle`
+`marketing` `vlog` `sports_commentary` `movies` `series` `qa` `webinar` `recipes` `academic`
+`news` `unboxing` `travel_vlogs` `church` `politics` `kids` `entertainment` `reaction`
+`finance` `automotive` `other`
 
-`comedy` `podcast` `motivational_speech` `how_to` `music` `tech` `fitness_health`
-`tutorial` `gaming` `interview` `product_review` `fashion_beauty` `commentary`
-`challenge` `listicle` `marketing` `vlog` `sports_commentary` `movies` `series` `qa`
-`webinar` `recipes` `academic` `news` `unboxing` `travel_vlogs` `church` `politics`
-`kids` `other`
+## aspect_ratio
 
-## aspect_ratio (optional)
+`9:16` (default, vertical), `16:9` (horizontal), `1:1` (square) or, for `clipping` and
+`captions`, `auto` (keep the source).
 
-`9:16` (default, vertical — TikTok/Reels/Shorts) · `16:9` (horizontal, YouTube) ·
-`1:1` (square, feed) · `auto` (keep the source)
+## clip_durations (clipping only)
 
-## clip_durations (optional, clipping only)
-
-Array of length buckets, max 20 entries. Omit for `auto`.
+A list of lengths. Omitted means `auto`.
 
 `auto` `<30s` `30s-60s` `60s-90s` `90s-3m` `5m-10m` `15m-30m`
 
-## preset_id (optional)
+## preset_id
 
-Caption/style preset. Call `list_templates` first — it returns saved templates with
-`id`, `name`, `is_default` and a `style` summary. Pass the chosen `id` here. Omitting it
-uses the account's default preset.
+The slug of a built-in caption style, or the id of a saved template from `list_templates`.
+Omitted means the account's default.
 
-## Output
-
-`create_project` returns:
-
-- `project_id` — poll with `get_project_status`, then `list_clips`
-- `credits_consumed` — what this job cost
-- `credits_remaining` — balance after the job
-- `plan_tier` — plan the project was created under
+`vdclip-impact` `wave` `shake` `tiktok-viral` `instagram-story` `youtube-shorts` `power`
+`attention` `neon-pink` `neon-cyan` `clean` `hormozi` `spotlight` `karaoke-classic`
+`slide-in` `stomp` `pop-words` `typewriter`

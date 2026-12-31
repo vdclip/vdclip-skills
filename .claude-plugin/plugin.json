@@ -1,7 +1,7 @@
 {
   "name": "vdclip",
-  "version": "0.2.0",
-  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, rendering, and approved publishing.",
+  "version": "0.3.0",
+  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, export, and publishing to TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads after you approve a preview.",
   "author": {
     "name": "VDClip",
     "email": "contact@vdclip.com",

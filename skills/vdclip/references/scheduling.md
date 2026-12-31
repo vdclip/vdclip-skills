@@ -1,47 +1,30 @@
-# Bulk scheduling
+# Schedule many clips
 
-`schedule_clips_bulk` distributes many clips across many accounts over time. Use
-`publish_clip` for a single clip.
+`schedule_clips_bulk` spreads clips over time across accounts. For one clip, use
+[publishing.md](publishing.md).
 
-## Parameters
-
-| Field | Required | Limits |
+| Field | Required | Value |
 | --- | --- | --- |
-| `clip_ids` | yes | 1–50 clips, from `list_clips` |
-| `accounts` | yes | 1–10 accounts, verbatim from `list_social_accounts` |
-| `frequency` | yes | `2h` `4h` `12h` `1d` `2d` `1w` — spacing between consecutive posts |
-| `start_datetime` | yes | First post, ISO 8601 UTC |
-| `timezone` | no | IANA name (e.g. `America/Sao_Paulo`). Omit = UTC |
-| `clip_overrides` | no | Per-clip `title`/`description`, keyed by `clip_id` |
+| `clip_ids` | yes | 1 to 50, from `list_clips` |
+| `connection_ids` | yes | 1 to 10, from `list_social_accounts` |
+| `frequency` | yes | `2h` `4h` `12h` `1d` `2d` `1w`, the time between posts |
+| `start_datetime` | yes | First post, ISO 8601 with the user's offset |
+| `timezone` | yes | The user's, for example `America/Sao_Paulo` |
+| `clip_overrides` | no | `title` and `description` for each `clip_id` |
+| `options` | for TikTok and YouTube | Per network, as in `publish_post`. Those two need `privacy` |
 
-Note the tighter account cap here: `publish_clip` allows 20 accounts, this allows 10.
+If the tool in your list has no `confirmation_token` input, the app kept an older copy of it,
+and it schedules as soon as it is called: show the clips, the accounts, the start and the
+spacing yourself, and wait for a yes first. Otherwise:
 
-## Distribution behavior
+1. Call it without `confirmation_token`. It returns a preview and schedules nothing.
+2. Show the first post, the time between posts, the accounts, the most posts it can create
+   (`max_posts`), the notices, and the clips in `will_skip` with the reason. The preview has no
+   time for each post: say that the exact times come after confirming, and do not work them out.
+   A clip that was not exported stays out: export it and ask for a new preview.
+3. After the user approves, repeat the same call with the token.
+4. Report the times in `schedule_preview`, and `skipped_clips` with the reasons. Never present a
+   partial schedule as complete. If a time does not suit the user, `reschedule_post` moves it.
 
-The backend spreads posts inside an **08:00–22:00 local window**, where "local" is set by
-`timezone`. Posts that would land outside the window roll to the next available slot, so
-the real schedule can extend past a naive `frequency × count` estimate. Always show
-`schedule_preview` rather than predicting times yourself.
-
-The backend also enforces the plan's daily and monthly post limits. Check them with
-`list_calendar` before promising a schedule.
-
-## Output
-
-| Field | Meaning |
-| --- | --- |
-| `total_requested` | clip × account posts requested |
-| `total_created` | posts actually created |
-| `post_ids` | internal scheduled-post ids — needed for `reschedule_post` / `cancel_post` |
-| `schedule_preview` | resolved times: `clip_id`, `clip_title`, `scheduled_at`, `platform`, `account_name` |
-| `skipped_clips` | clips dropped, each with a `reason` (e.g. `not_rendered`, `daily_limit_exceeded`) |
-| `warnings` | non-fatal notices; surface them |
-
-When `total_created` is lower than `total_requested`, say so and name the skipped clips
-and why. A partial schedule reported as complete is a failure.
-
-## Timezone care
-
-`start_datetime` is UTC. `timezone` only controls the daily posting window. Someone in
-São Paulo asking for "9am" needs `start_datetime` at `12:00Z` **and**
-`timezone: "America/Sao_Paulo"` — setting one without the other silently shifts posts.
+Posts go out between 08:00 and 22:00 in the user's timezone and within the plan's limits, so
+the schedule can be longer than expected.
