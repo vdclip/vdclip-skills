@@ -24,8 +24,9 @@ behaviour you have not verified against the connector.**
 | `prompts/` | Copy-paste prompts for humans. Not read by the model. |
 | `.claude-plugin/` | Claude Code plugin + marketplace manifests. |
 | `.codex-plugin/` + `.agents/plugins/` | Codex plugin manifest + the marketplace file Codex resolves. |
+| `.cursor-plugin/` + `mcp.json` | Cursor plugin manifest, and the server entry under the name Cursor looks for. Keep it equal to `.mcp.json`. |
 | `.mcp.json` | The MCP server entry hosts copy. |
-| `assets/` | README banner and social preview. |
+| `assets/` | README banner, social preview, and the logo of the Cursor and Codex plugins. |
 | `scripts/validate.sh` | The repo gate. CI runs exactly this. |
 | `build.sh` | Produces `dist/vdclip.zip`, the uploadable bundle. |
 

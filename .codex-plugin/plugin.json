@@ -28,6 +28,8 @@
       "Show me my top clips by score and export the best one.",
       "Schedule my exported clips across the week and confirm before posting."
     ],
-    "brandColor": "#FF6B00"
+    "brandColor": "#FF6B00",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
   }
 }
