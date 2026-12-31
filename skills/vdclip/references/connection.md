@@ -6,7 +6,7 @@ token or an API key in the chat, and never write one to a file.
 
 ## The skill is installed but there are no VDClip tools
 
-The Claude Code and Codex plugins bring the connector with them. In Codex, it loads in a new
+The Claude Code, Codex and Cursor plugins bring the connector with them. In Codex, it loads in a new
 session, not in the current one. Any other install needs it added by hand:
 
 - **Claude.ai and Cowork:** the user adds the address above as a custom connector.

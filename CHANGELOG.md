@@ -10,6 +10,11 @@ get something wrong.
 
 ## [Unreleased]
 
+### Added
+
+- Cursor plugin manifest, so the skill and the connector install together there.
+- VDClip logo in the Cursor and Codex plugins.
+
 ## [0.3.0] — 2026-12-30
 
 Realigned the skill with the connector in production. The previous version listed tools that

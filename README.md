@@ -43,6 +43,7 @@ themselves. If yours can't, install it by hand:
 | --- | --- |
 | **Claude Code** | `/plugin marketplace add vdclip/vdclip-skills` then `/plugin install vdclip@vdclip-skills` |
 | **Codex CLI / app** | `codex plugin marketplace add vdclip/vdclip-skills` then `codex plugin add vdclip@vdclip-skills`. Start a new session afterwards. |
+| **Cursor** | `git clone https://github.com/vdclip/vdclip-skills ~/.cursor/plugins/local/vdclip`, run **Developer: Reload Window**, then sign in to VDClip when Cursor asks. |
 | **Claude.ai / Cowork** | Run `./build.sh` and upload the resulting `dist/vdclip.zip` under Settings → Customize → Skills (Pro and above), then add the MCP server as a custom connector. Tagged releases carry the same zip as an asset. |
 | **`npx skills` hosts** | `npx skills add vdclip/vdclip-skills` |
 | **Anything with `.agents/skills`** | `git clone` this repo, then `ln -s "$PWD/vdclip-skills/skills/vdclip" ~/.agents/skills/vdclip` |

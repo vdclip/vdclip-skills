@@ -1,0 +1,19 @@
+{
+  "name": "vdclip",
+  "displayName": "VDClip",
+  "version": "0.3.0",
+  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, export, and publishing to TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads after you approve a preview.",
+  "author": {
+    "name": "VDClip",
+    "email": "contact@vdclip.com"
+  },
+  "homepage": "https://vdclip.com/mcp/",
+  "repository": "https://github.com/vdclip/vdclip-skills",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["video", "clips", "captions", "social-media", "scheduling", "publishing", "mcp"],
+  "category": "integrations",
+  "tags": ["video", "social-media", "marketing", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

@@ -4,8 +4,9 @@
 | --- | --- |
 | `banner.jpg` | README header, 1920×768 (5:2) |
 | `social-preview.jpg` | GitHub social preview, 1280×640 (2:1). Upload under Settings → General → Social preview. |
+| `logo.png` | VDClip mark, 512×512. Logo of the Cursor and Codex plugins. |
 
-Both are crops of one 2560×1024 render, so they never disagree with each other.
+The banner and the social preview are crops of one 2560×1024 render, so they never disagree with each other.
 
 ## How the banner is made
 
