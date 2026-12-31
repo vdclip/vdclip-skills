@@ -17,11 +17,11 @@ left, missed the ones that arrived, and described posting without the preview.
 
 ### Changed
 
-- **24 tools → 31.** No app lists all of them: each one sees the tools that work there and that
+- **24 tools → 30.** No app lists all of them: each one sees the tools that work there and that
   the user allowed. The skill tells the agent to use what is in its tool list.
 - Posting shows a preview first. `publish_post` and `schedule_clips_bulk` return it with a
   `confirmation_token`, and post only when the same call comes back with that token after the
-  user approves. `publish_post` is the new name of `publish_clip`, which some apps still list.
+  user approves. `publish_post` replaces `publish_clip`, which left the connector.
 - Clips are edited only in the VDClip editor. There are no paused tools any more:
   `get_project_summary` says what is in a clip and returns `editor_url`.
 - `recovery.md` covers the current error codes, and what to read before repeating each write.

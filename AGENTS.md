@@ -46,12 +46,12 @@ Check these before editing anything that names a tool. Source of truth is
 `apps/mcp-server/src/tools/index.ts` (what is registered, and where) in the `vdclip-mcp` repo,
 on `main`.
 
-- The registry holds **31** tool names. None is paused, and there is no list of paused tools
+- The registry holds **30** tool names. None is paused, and there is no list of paused tools
   to check any more.
-- No host lists all 31. The import tools and `publish_clip` depend on the app, and
-  `list_generation_models` and the `ai_*` types of `create_project` do not exist at the
-  address for Claude's connector directory. Write for every host: "use the one in your tool
-  list", never "ChatGPT does X" without saying what the others do.
+- No host lists all 30. The import tools depend on the app, and `list_generation_models` and
+  the `ai_*` types of `create_project` do not exist at the address for Claude's connector
+  directory. Write for every host: "use the one in your tool list", never "ChatGPT does X"
+  without saying what the others do.
 - No tool edits a clip, and none opens the editor inside the chat. `get_project_summary` says
   what is in a clip and returns `editor_url`; `get_project_status` polls a running job. Do not
   use one where the other belongs.
@@ -59,7 +59,7 @@ on `main`.
   `upload_file`. There are no media-library or brand-kit tools.
 - `publish_post` and `schedule_clips_bulk` return a preview and a `confirmation_token`, and so
   does `create_project` for `ai_*`. Clipping and captions charge on the first call, with no
-  preview. `publish_clip` is only the previous name of `publish_post`.
+  preview. `publish_clip`, the previous name of `publish_post`, left the connector.
 - The networks are six: TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads.
 - Errors come as `errors[{ code, description }]`.
 - Times are in **seconds**.

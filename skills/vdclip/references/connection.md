@@ -36,7 +36,6 @@ list.
 The connector offers each app only what works there. This is not an error:
 
 - **Import tools:** each app has its own ([files.md](files.md)).
-- **`publish_clip`:** the previous name of `publish_post`, which some apps still list.
 - **`list_generation_models`:** VDClip has a different address for Claude's connector directory,
   and that one does not create images, video or audio with AI. If this tool is not in your
   list, do not offer it.

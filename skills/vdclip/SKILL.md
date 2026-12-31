@@ -18,10 +18,9 @@ publicly, so quote costs and confirm before acting.
   every post have their own preview: show it and wait for a yes.
 - **A `confirmation_token` stands for the user's approval.** Send it only after they approve
   that exact preview. It works once, for 5 minutes, with the same arguments.
-- **A posting tool with no `confirmation_token` input posts as soon as it is called.**
-  `publish_post` and `schedule_clips_bulk` have that input now, but an app can keep an older
-  copy of them. There is no preview there: show the accounts, the text and the time yourself,
-  and wait for a yes before calling it.
+- **If `schedule_clips_bulk` has no `confirmation_token` input, it schedules as soon as
+  it is called.** The app kept an older copy of the tool. Show everything yourself first, and call it
+  only after the user approves.
 - **Never invent an id.** `project_id`, `result_id`/`clip_id`, `media_id`, `connection_id` and
   `post_id` all come from tool results. A `preset_id` comes from `list_templates` or from the
   built-in styles in [project-options.md](references/project-options.md).

@@ -17,7 +17,7 @@ cost quoted up front and explicit approval before anything is spent or posted. I
 bringing in your own photos and videos, creating images, video and audio from a prompt, and
 reading how your accounts are doing.
 
-One skill, `vdclip`, for a connector with **31 tools**. No app lists all of them: each one sees
+One skill, `vdclip`, for a connector with **30 tools**. No app lists all of them: each one sees
 the tools that work there and that you allowed when connecting. Detail lives in `references/`,
 which the agent loads only when a task needs it.
 
