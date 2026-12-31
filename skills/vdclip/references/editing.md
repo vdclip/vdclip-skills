@@ -1,65 +1,19 @@
-# VDClip: inspect a clip and hand off to the editor
+# See what is in a clip and open the editor
 
-You can read a clip's project and open it in the visual editor. You **cannot** change it
-through the connector: chat-driven editing is paused.
+Clips are edited in the VDClip editor. No tool changes captions, music, crop, timing or
+brand, so do not offer to do it. Say so plainly and give the link in the same answer.
 
-## What is available
+1. Find the clip with `list_clips` (or `list_projects`, then `list_clips`).
+2. `get_project_summary({ result_id })` returns `summary` and `editor_url`.
+3. Answer from the summary, or give the user `editor_url` to make the change.
+4. When they finish, export the clip again ([rendering.md](rendering.md)) before posting it.
 
-| Tool | Does |
-| --- | --- |
-| `get_project({ result_id })` | Opens the clip's project in the editor widget **and** returns its summary |
-| `get_project_summary({ result_id })` | Returns the same summary without opening the widget |
-| `get_transcript({ result_id, cursor? })` | Timed text of the project — see [transcript.md](transcript.md) |
+The summary has the title, the length, the format and `overlays`, the items on the timeline
+with their type, start and end in seconds, and a short label. The label is only an excerpt:
+use `get_transcript` for what is said.
 
-## What is paused
+## Start an editor project
 
-`apply_edits`, `save_project` and `compose_scenes` are **not advertised in `tools/list`**.
-If a model calls one from memory, the connector answers:
-
-```
-feature_paused — Chat-based editing is temporarily paused.
-Open the full editor to keep editing: https://editor.vdclip.com/edit/<result_id>
-```
-
-Do not describe caption restyling, music, brand kits, cropping, trimming or timeline
-changes as something you will do. Read the project, tell the user what is there, and hand
-them the editor link.
-
-## The summary
-
-Both `get_project` and `get_project_summary` return a compact projection:
-
-| Field | Meaning |
-| --- | --- |
-| `title` | Project title |
-| `durationSeconds` | Total length |
-| `aspectRatio`, `width`, `height` | Canvas format and pixel size |
-| `fps` | Always `30` — the engine is pinned to it |
-| `backgroundColor` | Canvas background |
-| `version` | Version tag of the loaded project |
-| `overlays[]` | Up to 40 items: `id`, `type`, `row`, `startSeconds`, `endSeconds`, `label`, `flags` |
-| `truncated` | How many overlays were dropped from the list, when there are more than 40 |
-
-All timing is in **seconds**. `EDITOR_FPS = 30` is fixed internal behaviour — never send
-frame counts, and never offer to change the frame rate.
-
-Overlay `label` is a short excerpt (24 characters) of the text content or the media
-filename. It identifies an overlay for the user in conversation; it is not a full read of
-the content. Use `get_transcript` when the user asks what is actually said.
-
-## Workflow
-
-1. `list_clips` (or `list_projects` → `list_clips`) to resolve the `result_id`.
-2. `get_project` to open the editor widget and read the summary — or
-   `get_project_summary` when the user only wants to know what is in there.
-3. Describe what is on the timeline: duration, format, how many overlays and of what kind.
-4. If the user wants a change, say plainly that edits happen in the editor and give them
-   `https://editor.vdclip.com/edit/<result_id>`.
-5. When they are done editing, come back for [rendering.md](rendering.md) and
-   [publishing.md](publishing.md).
-
-## Response style
-
-Lead with what the clip is: length, format, and the notable overlays. Do not read out all
-40 overlay ids. If the user asked for an edit, name the editor link in the same breath as
-the limitation — never leave them without a next step.
+`create_project({ type: "editor", video_urls?, title? })` creates an editable project with no
+AI. It is free until it is exported. The videos must be the user's own, as the `video_url` of an
+import ([files.md](files.md)); with none, the project starts blank. It returns `editor_url`.

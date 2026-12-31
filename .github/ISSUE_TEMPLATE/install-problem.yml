@@ -50,8 +50,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        **If the tools are missing:** the connector only advertises tools your OAuth scopes
-        grant, and `apply_edits`, `save_project` and `compose_scenes` are paused on purpose.
-        A tool absent from `tools/list` is usually a scope or the pause, not an install fault.
+        **If only some tools are missing:** the connector lists the tools that work in your app
+        and that you allowed when connecting. Publishing is a separate permission, off until you
+        turn it on. No app lists all of them, and no tool edits a clip in the chat.
 
         **On Codex:** skills load into a *new* session. Restart before concluding it failed.

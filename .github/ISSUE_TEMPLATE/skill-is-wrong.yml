@@ -34,7 +34,7 @@ body:
     attributes:
       label: Skill version
       description: From `.claude-plugin/plugin.json`, or the release you installed.
-      placeholder: "0.2.0"
+      placeholder: "0.3.0"
     validations:
       required: true
 

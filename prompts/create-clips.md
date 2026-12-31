@@ -23,8 +23,7 @@ Also tell me my current balance and whether it covers it.
 
 ```
 Add captions to this video: <URL>
-The audio is in <language>. Quote the cost first — I know captions cost more per minute
-than clipping.
+The audio is in <language>. Quote the cost first and wait for my go-ahead.
 ```
 
 ## Use a saved template
@@ -32,7 +31,21 @@ than clipping.
 ```
 Clip <URL> using my <template name> template.
 Show me my templates first so I can confirm which one you're using.
-Audio is <language>.
+Audio is <language>. Quote the cost and wait for my go-ahead.
+```
+
+## Pick a caption style
+
+```
+Clip <URL> with the <style name> caption style.
+Audio is <language>. Quote the cost and wait for my go-ahead.
+```
+
+## Clip only part of a long video
+
+```
+Clip only from <start time> to <end time> of this video: <URL>
+Audio is <language>. Quote the cost for that part alone, and wait for my go-ahead.
 ```
 
 ## Check on a running job
@@ -46,7 +59,7 @@ If it's done, show me the clips ranked by score, best first.
 
 ```
 Show me my recent VDClip projects. For the most recent completed one, list its clips
-sorted by score with their render status.
+sorted by score and say which are already exported.
 ```
 
 ## Rate the results

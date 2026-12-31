@@ -1,7 +1,7 @@
 {
   "name": "vdclip",
-  "version": "0.2.0",
-  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, rendering, and approved publishing.",
+  "version": "0.3.0",
+  "description": "Turn long video into short-form clips with VDClip: AI clipping and captions, export, and publishing to TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads after you approve a preview.",
   "author": {
     "name": "VDClip",
     "email": "contact@vdclip.com",
@@ -15,18 +15,18 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "VDClip",
-    "shortDescription": "AI clips from long video, rendered and published",
-    "longDescription": "Turn a video URL into ranked short clips or a captioned cut with VDClip's AI pipeline, read a clip's transcript, render an MP4, and publish or schedule to TikTok, Instagram, YouTube and Facebook. Credit costs are quoted before anything is spent and nothing is posted without approval.",
+    "shortDescription": "AI clips from long video, exported and published",
+    "longDescription": "Turn a video URL into ranked short clips or a captioned cut with VDClip's AI pipeline, read a clip's transcript, export an MP4, and post or schedule to TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads. Bring in your own photos and videos, create images, video and audio from a prompt, and see how your accounts are doing. Clips are edited in the VDClip editor, not in the chat. Credit costs are quoted before anything is spent and nothing is posted without approval.",
     "developerName": "VDClip",
     "category": "Productivity",
     "capabilities": ["Clip", "Caption", "Render", "Publish"],
     "websiteURL": "https://vdclip.com",
-    "privacyPolicyURL": "https://vdclip.com/privacy",
-    "termsOfServiceURL": "https://vdclip.com/terms",
+    "privacyPolicyURL": "https://vdclip.com/privacy-policy/",
+    "termsOfServiceURL": "https://vdclip.com/terms-and-conditions/",
     "defaultPrompt": [
       "Clip this video into vertical shorts — quote the cost first.",
-      "Show me my top clips by score and render the best one.",
-      "Schedule my rendered clips across the week and confirm before posting."
+      "Show me my top clips by score and export the best one.",
+      "Schedule my exported clips across the week and confirm before posting."
     ],
     "brandColor": "#FF6B00"
   }

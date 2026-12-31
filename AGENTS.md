@@ -42,20 +42,29 @@ more context than one skill with a router.
 ## Connector facts that keep drifting
 
 Check these before editing anything that names a tool. Source of truth is
-`packages/contracts/src/tools/index.ts` and `apps/mcp-server/src/config/disabled-tools.ts`
-in the `vdclip-mcp` repo, on `main`.
+`packages/contracts/src/tools/index.ts` (names, inputs, enums) and
+`apps/mcp-server/src/tools/index.ts` (what is registered, and where) in the `vdclip-mcp` repo,
+on `main`.
 
-- The registry holds **27** tool names. Three are paused — `apply_edits`, `save_project`,
-  `compose_scenes` — and the server filters them out of `tools/list`, so **24 are
-  advertised**. Paused calls refuse with `feature_paused` and a link to the editor.
-- `get_project` opens the visual editor widget. `get_project_status` polls a running job.
-  Different tools, different domains. Do not use one where the other belongs.
-- The media tools (`search_library`, `import_media`, `request_upload_url`, `confirm_asset`)
-  and the brand-kit tools left the registry in 2026-07. Do not reintroduce them.
-- Everything is in **seconds**. Never put `frame`, `frames`, `fps` or `durationInFrames`
-  into project data.
-- The connector advertises only what the session's OAuth scopes grant, so a missing tool is
-  usually a scope, not a bug.
+- The registry holds **31** tool names. None is paused, and there is no list of paused tools
+  to check any more.
+- No host lists all 31. The import tools and `publish_clip` depend on the app, and
+  `list_generation_models` and the `ai_*` types of `create_project` do not exist at the
+  address for Claude's connector directory. Write for every host: "use the one in your tool
+  list", never "ChatGPT does X" without saying what the others do.
+- No tool edits a clip, and none opens the editor inside the chat. `get_project_summary` says
+  what is in a clip and returns `editor_url`; `get_project_status` polls a running job. Do not
+  use one where the other belongs.
+- Files come in through `import_file`, `import_chat_file`, `import_local_file` and
+  `upload_file`. There are no media-library or brand-kit tools.
+- `publish_post` and `schedule_clips_bulk` return a preview and a `confirmation_token`, and so
+  does `create_project` for `ai_*`. Clipping and captions charge on the first call, with no
+  preview. `publish_clip` is only the previous name of `publish_post`.
+- The networks are six: TikTok, Instagram, YouTube, Facebook, LinkedIn and Threads.
+- Errors come as `errors[{ code, description }]`.
+- Times are in **seconds**.
+- The connector advertises only what the session's permissions grant, so a missing tool is
+  usually a permission or the host, not a bug.
 
 There is no automated check for any of this: `@vdclip/mcp-contracts` is private and
 unpublished, so a public repo cannot diff itself against it. Drift is caught by reading.
@@ -73,8 +82,9 @@ break; it cannot check whether a sentence is true.
 ## House rules
 
 - Do not commit, push, tag, or publish a release without being asked.
-- No secrets, ever: VDClip is OAuth and has no API key. Access tokens, signed `download_url`s
-  and real account or project ids must not land in a file here.
+- No secrets, ever. Hosts sign in over OAuth; the server also accepts API keys, for scripts,
+  and nothing here should ask anyone to paste one. API keys, access tokens, signed
+  `download_url`s and real account or project ids must not land in a file here.
 - `dist/` is gitignored. The zip comes from `build.sh` locally, or from the release workflow
   on a tag.
 - The banner is generated, not hand-drawn, and its source lives in the `ImageGenerator` repo

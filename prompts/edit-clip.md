@@ -1,21 +1,13 @@
 # Inspecting a clip
 
-Chat-driven editing is currently paused on the connector: the agent can read a clip and
-open it in the visual editor, but changes are made in the editor itself. These prompts are
-written for that.
+Clips are edited in the VDClip editor, not in the chat. The agent can read a clip, tell you
+what is in it, and give you the link that opens it in the editor.
 
-## Open it in the editor
-
-```
-Open clip <clip_id> in the VDClip editor and tell me what's on the timeline —
-length, aspect ratio, and what overlays are there.
-```
-
-## Read it without opening the editor
+## See what's in it
 
 ```
-Give me a summary of clip <clip_id> — duration, format, and how many overlays of
-each kind. Don't open the editor.
+What's on the timeline of clip <clip_id>? Give me the length, the format, and what
+overlays are there, with their times.
 ```
 
 ## What does it say, and when
@@ -44,17 +36,16 @@ I want to restyle the captions on clip <clip_id>.
 Tell me what's there now, and give me the editor link so I can do it.
 ```
 
-## Render it
+## Export it
 
 ```
-Render clip <clip_id> at the highest quality my plan allows.
-Poll for status and give me the download link when it's ready — tell me how long
+Export clip <clip_id> and give me the download link when it's ready — tell me how long
 the link stays valid.
 ```
 
-## Render an editor project (costs credits)
+## Export an editor project (costs credits)
 
 ```
-I want to export project <project_id>. It's an editor project, so quote the render
+I want to export the video in project <project_id>. It's an editor project, so quote the
 cost first and wait for my go-ahead.
 ```
